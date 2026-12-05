@@ -3,91 +3,106 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cardio-Wiggers-Viz</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardio-Wiggers-Viz · Ciclo cardíaco y diagrama de Wiggers</title>
+  <meta name="description" content="Simulador educativo del ciclo cardíaco del corazón izquierdo: diagrama de Wiggers, bucle presión-volumen y casos clínicos (ES/EN/FR). Sin dependencias.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%AB%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="title-wrap">
-      <h1>CARDIO-WIGGERS-VIZ</h1>
-      <span class="badge" data-i18n="badgeZero">0 DEPENDENCIAS · 75 LPM</span>
+<a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+<header class="top">
+  <div class="brand">
+    <h1 data-i18n="ui.title">Cardio-Wiggers-Viz</h1>
+    <p class="sub" data-i18n="ui.subtitle">Ciclo cardíaco del corazón izquierdo</p>
+  </div>
+  <p class="lemas"><span class="lema-green" data-i18n="ui.lema1">Tecnósfera al servicio de la Biósfera.</span> <span class="lema-red" data-i18n="ui.lema2">La Paz Es El Camino.</span></p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Idioma / Language / Langue">
+      <button class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
     </div>
-    <div class="lang-group">
-      <button class="lang-btn active" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="fr">FR</button>
+    <button id="btn-theme" class="icon-btn" type="button" aria-label="Tema"><span id="theme-ico" aria-hidden="true">◐</span></button>
+  </div>
+</header>
+
+<main id="main" class="layout">
+  <section class="bar card" aria-labelledby="lbl-case">
+    <label class="field"><span id="lbl-case" data-i18n="ui.caseLabel">Caso</span>
+      <select id="case-select"></select></label>
+    <p id="case-desc" class="case-desc"></p>
+    <details class="ctrls" open>
+      <summary data-i18n="ui.controls">Condiciones hemodinámicas</summary>
+      <div class="sliders">
+        <label class="slider"><span data-i18n="ui.hr">Frecuencia cardíaca</span><output id="o-hr"></output><input id="s-hr" type="range"></label>
+        <label class="slider"><span data-i18n="ui.preload">Precarga</span><output id="o-preload"></output><input id="s-preload" type="range"></label>
+        <label class="slider"><span data-i18n="ui.afterload">Poscarga</span><output id="o-afterload"></output><input id="s-afterload" type="range"></label>
+        <label class="slider"><span data-i18n="ui.contractility">Contractilidad</span><output id="o-contractility"></output><input id="s-contractility" type="range"></label>
+        <button id="btn-reset" type="button" class="btn" data-i18n="ui.reset">Restablecer caso</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card heart-card" aria-labelledby="h-heart">
+    <h2 id="h-heart" data-i18n="ui.heart">Corazón izquierdo</h2>
+    <canvas id="heart" role="img" aria-label="Corte longitudinal esquemático del corazón izquierdo"></canvas>
+    <div class="valves" aria-live="off">
+      <span class="pill" id="pill-mitral"></span><span class="pill" id="pill-aortic"></span>
     </div>
-  </header>
-  <main class="grid">
-    <section class="panel">
-      <div class="panel-head">
-        <span data-i18n="heartTitle">BOMBA CARDÍACA (CORAZÓN IZQ.)</span>
-        <span id="time-readout">t = 0.000 s</span>
-      </div>
-      <div class="heart-box">
-        <svg id="heart-svg" viewBox="0 0 280 290">
-          <path d="M160 100 C160 35, 225 35, 225 105 L225 165"
-                fill="none" stroke="#ff2a6d" stroke-width="20" stroke-linecap="round" opacity="0.3" />
-          <g id="svg-la-group" style="transform-origin:110px 95px;">
-            <ellipse cx="110" cy="95" rx="38" ry="30"
-                     fill="rgba(252,238,9,0.16)" stroke="#fcee09" stroke-width="2.5" />
-            <text x="110" y="98" fill="#fcee09" font-size="11" text-anchor="middle">LA</text>
-          </g>
-          <g id="svg-lv-group" style="transform-origin:140px 195px;">
-            <path d="M90 128 C75 195, 108 268, 148 270 C185 268, 198 195, 172 128 Z"
-                  fill="rgba(0,243,255,0.16)" stroke="#00f3ff" stroke-width="2.5" />
-            <text id="svg-lv-v" x="140" y="200" fill="#05ffa1" font-size="10" text-anchor="middle">120 mL</text>
-          </g>
-          <line id="valve-mitral-l" style="transform-origin:94px 128px;" x1="94" y1="128" x2="114" y2="128" stroke="#05ffa1" stroke-width="4" />
-          <line id="valve-mitral-r" style="transform-origin:134px 128px;" x1="134" y1="128" x2="114" y2="128" stroke="#05ffa1" stroke-width="4" />
-          <line id="valve-aortic-l" style="transform-origin:145px 122px;" x1="145" y1="122" x2="158" y2="122" stroke="#ff2a6d" stroke-width="4" />
-          <line id="valve-aortic-r" style="transform-origin:171px 122px;" x1="171" y1="122" x2="158" y2="122" stroke="#ff2a6d" stroke-width="4" />
-        </svg>
-      </div>
-      <div class="valves">
-        <div id="pill-mitral" class="pill closed">MITRAL: CERRADA</div>
-        <div id="pill-aortic" class="pill closed">AÓRTICA: CERRADA</div>
-      </div>
-      <div class="phase-box">
-        <div id="phase-title" class="phase-t">1. Sístole Auricular</div>
-        <div id="phase-desc" class="phase-d">Llenado final hasta ~120 mL.</div>
-      </div>
-      <div class="metrics">
-        <div class="metric"><span data-i18n="lblAoP">PRESIÓN AÓRTICA</span><strong id="val-aop" class="c-ao">80.0 mmHg</strong></div>
-        <div class="metric"><span data-i18n="lblLvP">PRESIÓN VENTRÍCULO IZQ.</span><strong id="val-lvp" class="c-lv">8.0 mmHg</strong></div>
-        <div class="metric"><span data-i18n="lblLaP">PRESIÓN AURÍCULA IZQ.</span><strong id="val-lap" class="c-la">9.0 mmHg</strong></div>
-        <div class="metric"><span data-i18n="lblLvV">VOLUMEN VENTRICULAR</span><strong id="val-lvv" class="c-vol">120.0 mL</strong></div>
-      </div>
-    </section>
-    <section class="panel">
-      <div class="panel-head">
-        <span data-i18n="wiggersTitle">DIAGRAMA DE WIGGERS SINCRONIZADO</span>
-        <span data-i18n="scrubHint">Click o arrastra en el lienzo</span>
-      </div>
-      <div class="canvas-wrap"><canvas id="wiggers-canvas"></canvas></div>
-      <div class="transport">
-        <button id="btn-play" data-i18n="btnPause">⏸ PAUSA</button>
-        <button id="btn-prev">⏮ -5ms</button>
-        <button id="btn-next">⏭ +5ms</button>
-        <input id="time-scrubber" class="scrubber" type="range" min="0" max="0.8" step="0.002" value="0" />
-        <label for="speed-select" data-i18n="lblSpeed">VEL:</label>
-        <select id="speed-select">
-          <option value="0.25">0.25x</option>
-          <option value="0.5" selected>0.5x</option>
-          <option value="1.0">1.0x</option>
-        </select>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div>
-      <span class="lema-green">MagoPredator</span> <span class="lema-red">SPAIN</span> ·
-      <span>Pedro Sordo Martínez &lt;amurlaniakea@gmail.com&gt;</span>
+    <div class="phase-box" aria-live="polite">
+      <div class="phase-k" data-i18n="ui.phaseNow">Fase actual</div>
+      <div class="phase-t" id="phase-title"></div>
+      <p class="phase-d" id="phase-desc"></p>
     </div>
-    <div>AGPL-3.0-or-later</div>
-  </footer>
-  <script type="module" src="js/app.js"></script>
+  </section>
+
+  <section class="card wig-card" aria-labelledby="h-wig">
+    <div class="card-head"><h2 id="h-wig" data-i18n="ui.wiggers">Diagrama de Wiggers</h2><span class="hint" data-i18n="ui.hintWig"></span></div>
+    <div class="wig-wrap"><canvas id="wiggers" role="img" aria-label="Diagrama de Wiggers"></canvas></div>
+    <div class="transport">
+      <button id="btn-play" class="btn primary" type="button"></button>
+      <button id="btn-prev" class="btn" type="button" aria-label="Retroceder">⏮ −5 ms</button>
+      <button id="btn-next" class="btn" type="button" aria-label="Avanzar">+5 ms ⏭</button>
+      <input id="scrub" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Tiempo del ciclo">
+      <label class="speed"><span data-i18n="ui.speed">Velocidad</span>
+        <select id="speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select></label>
+    </div>
+    <div class="legend-row">
+      <div><strong data-i18n="ui.phases">Fases</strong><ol id="phase-legend" class="phase-legend"></ol></div>
+      <div><strong data-i18n="ui.events">Eventos valvulares</strong><ul id="event-legend" class="event-legend"></ul></div>
+    </div>
+  </section>
+
+  <section class="card pv-card" aria-labelledby="h-pv">
+    <h2 id="h-pv" data-i18n="ui.pv">Bucle presión-volumen del VI</h2>
+    <canvas id="pvloop" role="img" aria-label="Bucle presión-volumen del ventrículo izquierdo"></canvas>
+  </section>
+
+  <section class="card idx-card" aria-labelledby="h-idx">
+    <h2 id="h-idx" data-i18n="ui.indices">Índices hemodinámicos</h2>
+    <dl id="indices" class="indices"></dl>
+  </section>
+
+  <section class="card learn-card" aria-labelledby="h-learn">
+    <h2 id="h-learn" data-i18n="ui.learn">Qué observar</h2>
+    <ul id="observe" class="observe"></ul>
+    <h3 data-i18n="ui.question">Autoevaluación</h3>
+    <p id="quiz-q" class="quiz-q"></p>
+    <button id="btn-answer" class="btn" type="button" aria-expanded="false"></button>
+    <p id="quiz-a" class="quiz-a" hidden></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="disc" data-i18n="ui.disclaimer"></p>
+  <p class="refs"><strong data-i18n="ui.refs">Fundamento del modelo</strong>: <span data-i18n="ui.refsText"></span></p>
+  <p class="sign"><span class="lema-green">MagoPredator</span> <span class="lema-red">SPAIN</span> · © 2026 Pedro Sordo Martínez &lt;<a href="mailto:amurlaniakea@gmail.com">amurlaniakea@gmail.com</a>&gt; · <span data-i18n="ui.license"></span> · <a href="https://github.com/amurlaniakea/cardio-wiggers-viz" rel="noopener" data-i18n="ui.code">Código</a></p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,130 +1,151 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 
+export const LANGS = ['es', 'en', 'fr'];
+
 export const I18N = {
-  "es": {
-    "badgeZero": "0 DEPENDENCIAS · 75 LPM",
-    "heartTitle": "BOMBA CARDÍACA (CORAZÓN IZQ.)",
-    "wiggersTitle": "DIAGRAMA DE WIGGERS SINCRONIZADO",
-    "scrubHint": "Click o arrastra en el lienzo",
-    "btnPlay": "▶ REPRODUCIR",
-    "btnPause": "⏸ PAUSA",
-    "lblSpeed": "VEL:",
-    "lblAoP": "PRESIÓN AÓRTICA",
-    "lblLvP": "PRESIÓN VENTRÍCULO IZQ.",
-    "lblLaP": "PRESIÓN AURÍCULA IZQ.",
-    "lblLvV": "VOLUMEN VENTRICULAR",
-    "mitral": "MITRAL",
-    "aortic": "AÓRTICA",
-    "open": "ABIERTA",
-    "closed": "CERRADA",
-    "phases": {
-      "atrialSystole": {
-        "title": "1. Sístole Auricular",
-        "desc": "La onda P precede a la contracción auricular (onda a) hasta ~120 mL."
-      },
-      "isovolumetricContraction": {
-        "title": "2. Contracción Isovolumétrica",
-        "desc": "Cierre mitral (S1 lub) y subida de presión a volumen constante."
-      },
-      "ventricularEjection": {
-        "title": "3. Eyección Ventricular",
-        "desc": "Apertura aórtica; el volumen cae de 120 mL a 50 mL."
-      },
-      "isovolumetricRelaxation": {
-        "title": "4. Relajación Isovolumétrica",
-        "desc": "Cierre aórtico (S2 dub, incisura dicrótica) a volumen fijo (~50 mL)."
-      },
-      "ventricularFilling": {
-        "title": "5. Llenado Ventricular",
-        "desc": "Apertura mitral al caer la presión ventricular bajo la auricular."
-      }
+  es: {
+    ui: {
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Ciclo cardíaco del corazón izquierdo · diagrama de Wiggers',
+      lema1: 'Tecnósfera al servicio de la Biósfera.', lema2: 'La Paz Es El Camino.',
+      caseLabel: 'Caso', controls: 'Condiciones hemodinámicas', hr: 'Frecuencia cardíaca', preload: 'Precarga (presión venosa pulmonar)',
+      afterload: 'Poscarga (resistencia periférica)', contractility: 'Contractilidad (Emax)', reset: 'Restablecer caso',
+      bpm: 'lpm', play: 'Reproducir', pause: 'Pausa', back: 'Retroceder 5 ms', fwd: 'Avanzar 5 ms', speed: 'Velocidad', theme: 'Tema', themeLight: 'Claro', themeDark: 'Oscuro', themeAuto: 'Auto',
+      heart: 'Corazón izquierdo', wiggers: 'Diagrama de Wiggers', hintWig: 'Haz clic o arrastra para recorrer el ciclo · Espacio: reproducir · ← →: ±5 ms',
+      phaseNow: 'Fase actual', valves: 'Válvulas', mitral: 'Mitral', aortic: 'Aórtica', open: 'abierta', closed: 'cerrada',
+      pv: 'Bucle presión-volumen del VI', indices: 'Índices hemodinámicos', learn: 'Qué observar', question: 'Autoevaluación', showAnswer: 'Mostrar respuesta', hideAnswer: 'Ocultar respuesta',
+      phases: 'Fases del ciclo (clic para ir a la fase)', events: 'Eventos valvulares',
+      disclaimer: 'Modelo didáctico simplificado (parámetros concentrados) con valores de adulto en reposo. Herramienta educativa: no sirve para diagnosticar ni para tomar decisiones clínicas.',
+      license: 'Software libre AGPL-3.0-or-later', code: 'Código', cite: 'Cómo citar', refs: 'Fundamento del modelo',
+      refsText: 'VI y AI con elastancia variable en el tiempo (Suga y Sagawa, 1973-74) y relación P-V pasiva exponencial; árbol arterial como Windkessel de 3 elementos (Westerhof y cols.); válvulas por gradiente de presión.',
+      skip: 'Saltar al contenido'
+    },
+    idx: { hr: 'Frecuencia', sv: 'Volumen sistólico', co: 'Gasto cardíaco', edv: 'Volumen telediastólico', esv: 'Volumen telesistólico', ef: 'Fracción de eyección', bp: 'Presión aórtica (PAS/PAD)', map: 'Presión arterial media', pp: 'Presión de pulso', lvedp: 'Presión telediastólica VI', lvmax: 'Presión sistólica máx. VI', dpdt: 'dP/dt máx. del VI', grad: 'Gradiente pico VI–Ao', la: 'Presión media AI', av: 'Ondas a / v de la AI', mr: 'Fracción regurgitante mitral', ar: 'Fracción regurgitante aórtica', sw: 'Trabajo sistólico', none: '—' },
+    lbl: { lv: 'VI', la: 'AI', ao: 'Aorta', pv: 'Venas pulmonares', mitral: 'Válvula mitral', aortic: 'Válvula aórtica', sys: '→ Circulación sistémica' },
+    wig: {
+      pPress: 'Presiones (mmHg)', pVol: 'Volumen del VI (mL)', pFlow: 'Flujo (mL/s)', pEcg: 'ECG (mV)', pPcg: 'Fonocardiograma', time: 't (s)',
+      ao: 'Aorta', lv: 'VI', la: 'AI', qAo: 'Aórtico', qMi: 'Mitral', edv: 'VTD', esv: 'VTS', notch: 'Incisura dicrota',
+      evMVC: 'CM', evAVO: 'AA', evAVC: 'CA', evMVO: 'AM',
+      evLegend: ['CM: cierre mitral (S1)', 'AA: apertura aórtica', 'CA: cierre aórtico (S2)', 'AM: apertura mitral'],
+      murmur_sys: 'soplo sistólico de eyección', murmur_holo: 'soplo holosistólico', murmur_dia: 'soplo diastólico'
+    },
+    pv: { pvX: 'Volumen del VI (mL)', pvY: 'Presión del VI (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VS', ef: 'FE', sw: 'TS', fill: 'Llenado', ivc: 'Contracción isovolumétrica', ej: 'Eyección', ivr: 'Relajación isovolumétrica' },
+    phases: [
+      { n: 'Sístole auricular', d: 'La aurícula se contrae tras la onda P y completa el llenado ventricular (≈20 % en reposo); origina la onda a. Mitral abierta, aórtica cerrada. Un VI rígido genera un cuarto ruido (S4).' },
+      { n: 'Contracción isovolumétrica', d: 'Tras el QRS el VI se contrae con ambas válvulas cerradas: la presión sube bruscamente (dP/dt máx.) sin cambiar el volumen. La mitral se cierra (S1) y la fase termina cuando P_VI supera la presión aórtica.' },
+      { n: 'Eyección rápida', d: 'Se abre la válvula aórtica y el VI expulsa la mayor parte del volumen sistólico. La presión ventricular y la aórtica alcanzan su máximo y el flujo aórtico, su pico. La AI se llena (onda v empieza a crecer).' },
+      { n: 'Eyección reducida', d: 'El flujo disminuye y la relajación comienza durante la onda T. P_VI cae por debajo de la aórtica, pero la inercia de la sangre mantiene el flujo unos milisegundos hasta que la válvula se cierra (S2, incisura dicrota).' },
+      { n: 'Relajación isovolumétrica', d: 'Con todas las válvulas cerradas el VI se relaja: la presión cae bruscamente sin cambio de volumen (queda el volumen telesistólico). La onda v de la AI alcanza su máximo; termina cuando P_VI < P_AI y se abre la mitral.' },
+      { n: 'Llenado rápido', d: 'Con la mitral abierta, la sangre acumulada en la AI llena el VI por el gradiente de presión (onda E): es la mayor parte del llenado. Un S3 indica llenado rápido contra un VI dilatado o con presiones de llenado altas.' },
+      { n: 'Diástasis (llenado lento)', d: 'AI y VI casi igualan sus presiones y el llenado es lento, directamente desde las venas pulmonares. Es la fase que más se acorta con la taquicardia.' }
+    ],
+    cases: {
+      normal: { n: 'Normal (adulto sano en reposo)', d: 'Referencia para comparar todos los demás casos: FC 75 lpm, contractilidad y resistencia normales.', o: ['PA ≈ 120/75 mmHg con incisura dicrota al cerrarse la válvula aórtica.', 'VTD ≈ 120 mL, VTS ≈ 45 mL, FE ≈ 63 %.', 'Los cuatro eventos valvulares ocurren en orden (CM → AA → CA → AM); S1 y S2 coinciden con CM y CA.'], q: '¿Por qué sigue fluyendo sangre hacia la aorta cuando la presión del VI ya es menor que la aórtica?', a: 'Por la inercia de la columna de sangre: el flujo continúa unos milisegundos contra un gradiente adverso hasta que se invierte y la válvula se cierra.' },
+      exercise: { n: 'Ejercicio dinámico moderado', d: 'FC 115 lpm, contractilidad aumentada y vasodilatación muscular (menor resistencia periférica).', o: ['La diástole se acorta más que la sístole: la diástasis casi desaparece.', 'El VTS baja (Emax mayor), sube la FE y aumenta el gasto cardíaco.', 'La presión de pulso se ensancha porque la presión diastólica desciende.'], q: '¿Qué parte del ciclo se acorta más al subir la frecuencia y qué consecuencias tiene?', a: 'La diástole. Se acorta el tiempo de llenado y de perfusión coronaria; se compensa con relajación más rápida y mayor presión de llenado.' },
+      hypertension: { n: 'Hipertensión arterial', d: 'Resistencia periférica aumentada y menor distensibilidad arterial: poscarga elevada.', o: ['PAS ≈ 145 y PAD ≈ 95 mmHg: todo el trazado aórtico se desplaza hacia arriba.', 'El VI desarrolla más presión (pico mayor) con volumen sistólico algo menor.', 'Aumenta el trabajo sistólico (área del bucle P-V).'], q: '¿Por qué la hipertensión mantenida acaba produciendo hipertrofia ventricular?', a: 'La mayor poscarga eleva la tensión de pared (ley de Laplace) y el miocardio responde con hipertrofia concéntrica para normalizarla.' },
+      heartFailure: { n: 'Insuficiencia cardíaca sistólica', d: 'Contractilidad muy reducida (Emax baja), VI dilatado, presiones de llenado altas y taquicardia compensadora.', o: ['FE ≈ 28 %: VTD y VTS aumentan y el bucle P-V se desplaza a la derecha y se estrecha.', 'Presión telediastólica del VI y de la AI elevadas (congestión pulmonar); onda a grande.', 'Aparece S3 en el llenado rápido; dP/dt bajo y presión de pulso estrecha.'], q: '¿Qué indica un tercer ruido y por qué aparece?', a: 'Llenado rápido contra un VI dilatado, con presión de llenado alta y mala distensibilidad efectiva; la vibración de la pared al final del llenado rápido genera el S3.' },
+      aorticStenosis: { n: 'Estenosis aórtica grave', d: 'Válvula calcificada que abre poco y obstruye la eyección.', o: ['Gran gradiente entre VI y aorta (≈50 mmHg de pico): la presión del VI supera mucho a la aórtica.', 'La eyección se prolonga y la presión de pulso se reduce.', 'Soplo sistólico de eyección en crescendo-decrescendo; la válvula se dibuja con apertura restringida.'], q: '¿Por qué puede haber angina sin enfermedad coronaria epicárdica?', a: 'Aumenta la demanda de O₂ (hipertrofia, presión sistólica alta, eyección prolongada) y disminuye el aporte (menor presión diastólica y compresión de la microcirculación).' },
+      mitralRegurgitation: { n: 'Insuficiencia mitral grave', d: 'Parte del volumen eyectado regresa a la AI durante la sístole.', o: ['Onda v gigante en la presión auricular y presión media de la AI elevada.', 'El volumen anterógrado es menor que el eyectado: la FE «normal-alta» engaña.', 'Soplo holosistólico que empieza con S1; eyección más corta.'], q: '¿Por qué la FE puede parecer normal aunque el corazón esté claudicando?', a: 'Porque el VI también eyecta hacia la AI, una cámara de baja presión (menor poscarga); la FE incluye el volumen regurgitante, pero el gasto anterógrado real es menor.' },
+      aorticRegurgitation: { n: 'Insuficiencia aórtica grave', d: 'La sangre regresa de la aorta al VI durante la diástole.', o: ['Presión diastólica aórtica baja y presión de pulso amplia.', 'VTD aumentado (sobrecarga de volumen) y gran volumen sistólico total.', 'Soplo diastólico decrescendo tras S2; el flujo aórtico muestra reflujo en diástole.'], q: '¿Por qué hay un pulso amplio y saltón (de Corrigan)?', a: 'Un gran volumen sistólico se expulsa a un sistema que se vacía rápido en diástole (la fuga al VI): sube mucho la sistólica y cae la diastólica.' },
+      atrialFibrillation: { n: 'Fibrilación auricular', d: 'Sin contracción auricular efectiva ni onda P (se muestra un latido representativo con ritmo regular).', o: ['Desaparecen la onda P y la onda a: la AI no empuja el llenado final.', 'El VTD baja ligeramente al perderse la contribución auricular.', 'En la clínica los intervalos R-R son irregulares; aquí se dibuja un latido tipo.'], q: '¿Por qué se tolera peor la pérdida de la contracción auricular si el VI es rígido?', a: 'Un VI poco distensible depende más del impulso auricular para alcanzar su presión y volumen de llenado; sin él cae el gasto y suben las presiones pulmonares.' }
     }
   },
-  "en": {
-    "badgeZero": "0 DEPENDENCIES · 75 BPM",
-    "heartTitle": "CARDIAC PUMP (LEFT HEART)",
-    "wiggersTitle": "SYNCHRONIZED WIGGERS DIAGRAM",
-    "scrubHint": "Click or drag on canvas",
-    "btnPlay": "▶ PLAY",
-    "btnPause": "⏸ PAUSE",
-    "lblSpeed": "SPD:",
-    "lblAoP": "AORTIC PRESSURE",
-    "lblLvP": "LEFT VENTRICULAR P.",
-    "lblLaP": "LEFT ATRIAL P.",
-    "lblLvV": "VENTRICULAR VOLUME",
-    "mitral": "MITRAL",
-    "aortic": "AORTIC",
-    "open": "OPEN",
-    "closed": "CLOSED",
-    "phases": {
-      "atrialSystole": {
-        "title": "1. Atrial Systole",
-        "desc": "P wave precedes atrial contraction (a wave) toward ~120 mL."
-      },
-      "isovolumetricContraction": {
-        "title": "2. Isovolumetric Contraction",
-        "desc": "Mitral closes (S1 lub) and pressure rises at constant volume."
-      },
-      "ventricularEjection": {
-        "title": "3. Ventricular Ejection",
-        "desc": "Aortic valve opens; volume drops from 120 mL to 50 mL."
-      },
-      "isovolumetricRelaxation": {
-        "title": "4. Isovolumetric Relaxation",
-        "desc": "Aortic closes (S2 dub, dicrotic notch) at fixed volume (~50 mL)."
-      },
-      "ventricularFilling": {
-        "title": "5. Ventricular Filling",
-        "desc": "Mitral valve opens once ventricular pressure drops below atrial."
-      }
+  en: {
+    ui: {
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Cardiac cycle of the left heart · Wiggers diagram',
+      lema1: 'Technosphere at the service of the Biosphere.', lema2: 'Peace Is the Way.',
+      caseLabel: 'Case', controls: 'Hemodynamic conditions', hr: 'Heart rate', preload: 'Preload (pulmonary venous pressure)',
+      afterload: 'Afterload (peripheral resistance)', contractility: 'Contractility (Emax)', reset: 'Reset case',
+      bpm: 'bpm', play: 'Play', pause: 'Pause', back: 'Back 5 ms', fwd: 'Forward 5 ms', speed: 'Speed', theme: 'Theme', themeLight: 'Light', themeDark: 'Dark', themeAuto: 'Auto',
+      heart: 'Left heart', wiggers: 'Wiggers diagram', hintWig: 'Click or drag to scrub the cycle · Space: play · ← →: ±5 ms',
+      phaseNow: 'Current phase', valves: 'Valves', mitral: 'Mitral', aortic: 'Aortic', open: 'open', closed: 'closed',
+      pv: 'LV pressure-volume loop', indices: 'Hemodynamic indices', learn: 'What to look for', question: 'Self-assessment', showAnswer: 'Show answer', hideAnswer: 'Hide answer',
+      phases: 'Cycle phases (click to jump)', events: 'Valve events',
+      disclaimer: 'Simplified teaching model (lumped parameters) with resting adult values. Educational tool: not for diagnosis or clinical decisions.',
+      license: 'Free software AGPL-3.0-or-later', code: 'Source code', cite: 'How to cite', refs: 'Model background',
+      refsText: 'LV and LA as time-varying elastances (Suga & Sagawa, 1973-74) with an exponential passive P-V relation; arterial tree as a 3-element Windkessel (Westerhof et al.); valves driven by pressure gradients.',
+      skip: 'Skip to content'
+    },
+    idx: { hr: 'Heart rate', sv: 'Stroke volume', co: 'Cardiac output', edv: 'End-diastolic volume', esv: 'End-systolic volume', ef: 'Ejection fraction', bp: 'Aortic pressure (SBP/DBP)', map: 'Mean arterial pressure', pp: 'Pulse pressure', lvedp: 'LV end-diastolic pressure', lvmax: 'LV peak systolic pressure', dpdt: 'LV max dP/dt', grad: 'Peak LV–Ao gradient', la: 'Mean LA pressure', av: 'LA a / v waves', mr: 'Mitral regurgitant fraction', ar: 'Aortic regurgitant fraction', sw: 'Stroke work', none: '—' },
+    lbl: { lv: 'LV', la: 'LA', ao: 'Aorta', pv: 'Pulmonary veins', mitral: 'Mitral valve', aortic: 'Aortic valve', sys: '→ Systemic circulation' },
+    wig: {
+      pPress: 'Pressures (mmHg)', pVol: 'LV volume (mL)', pFlow: 'Flow (mL/s)', pEcg: 'ECG (mV)', pPcg: 'Phonocardiogram', time: 't (s)',
+      ao: 'Aorta', lv: 'LV', la: 'LA', qAo: 'Aortic', qMi: 'Mitral', edv: 'EDV', esv: 'ESV', notch: 'Dicrotic notch',
+      evMVC: 'MVC', evAVO: 'AVO', evAVC: 'AVC', evMVO: 'MVO',
+      evLegend: ['MVC: mitral valve closure (S1)', 'AVO: aortic valve opening', 'AVC: aortic valve closure (S2)', 'MVO: mitral valve opening'],
+      murmur_sys: 'systolic ejection murmur', murmur_holo: 'holosystolic murmur', murmur_dia: 'diastolic murmur'
+    },
+    pv: { pvX: 'LV volume (mL)', pvY: 'LV pressure (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'SV', ef: 'EF', sw: 'SW', fill: 'Filling', ivc: 'Isovolumetric contraction', ej: 'Ejection', ivr: 'Isovolumetric relaxation' },
+    phases: [
+      { n: 'Atrial systole', d: 'The atrium contracts after the P wave and tops up ventricular filling (≈20 % at rest), producing the a wave. Mitral open, aortic closed. A stiff LV produces a fourth heart sound (S4).' },
+      { n: 'Isovolumetric contraction', d: 'After the QRS the LV contracts with both valves closed: pressure rises steeply (max dP/dt) without volume change. The mitral valve closes (S1); the phase ends when LV pressure exceeds aortic pressure.' },
+      { n: 'Rapid ejection', d: 'The aortic valve opens and the LV ejects most of the stroke volume. Ventricular and aortic pressures reach their peak and so does aortic flow. The LA fills (the v wave starts to grow).' },
+      { n: 'Reduced ejection', d: 'Flow declines and relaxation begins during the T wave. LV pressure falls below aortic pressure, but blood inertia sustains flow for a few milliseconds until the valve closes (S2, dicrotic notch).' },
+      { n: 'Isovolumetric relaxation', d: 'With all valves closed the LV relaxes: pressure drops steeply without volume change (end-systolic volume remains). The LA v wave peaks; the phase ends when LV pressure < LA pressure and the mitral valve opens.' },
+      { n: 'Rapid filling', d: 'With the mitral valve open, blood stored in the LA fills the LV down the pressure gradient (E wave): most of the filling. An S3 signals rapid filling into a dilated LV or with high filling pressures.' },
+      { n: 'Diastasis (reduced filling)', d: 'LA and LV pressures nearly equalize and filling is slow, coming directly from the pulmonary veins. This is the phase most shortened by tachycardia.' }
+    ],
+    cases: {
+      normal: { n: 'Normal (healthy adult at rest)', d: 'Reference for every other case: HR 75 bpm, normal contractility and resistance.', o: ['BP ≈ 120/75 mmHg with a dicrotic notch when the aortic valve closes.', 'EDV ≈ 120 mL, ESV ≈ 45 mL, EF ≈ 63 %.', 'The four valve events occur in order (MVC → AVO → AVC → MVO); S1 and S2 coincide with MVC and AVC.'], q: 'Why does blood keep flowing into the aorta when LV pressure is already lower than aortic pressure?', a: 'Because of the inertia of the blood column: flow continues for a few milliseconds against an adverse gradient until it reverses and the valve closes.' },
+      exercise: { n: 'Moderate dynamic exercise', d: 'HR 115 bpm, increased contractility and muscle vasodilation (lower peripheral resistance).', o: ['Diastole shortens more than systole: diastasis almost disappears.', 'ESV falls (higher Emax), EF rises and cardiac output increases.', 'Pulse pressure widens because diastolic pressure drops.'], q: 'Which part of the cycle shortens most as heart rate rises, and what are the consequences?', a: 'Diastole. Filling and coronary perfusion time shrink; this is compensated by faster relaxation and higher filling pressure.' },
+      hypertension: { n: 'Arterial hypertension', d: 'Raised peripheral resistance and stiffer arteries: increased afterload.', o: ['SBP ≈ 145 and DBP ≈ 95 mmHg: the whole aortic trace shifts upward.', 'The LV generates more pressure (higher peak) with a somewhat smaller stroke volume.', 'Stroke work increases (area of the P-V loop).'], q: 'Why does sustained hypertension end up causing ventricular hypertrophy?', a: 'Greater afterload raises wall stress (Laplace’s law) and the myocardium responds with concentric hypertrophy to normalize it.' },
+      heartFailure: { n: 'Systolic heart failure', d: 'Markedly reduced contractility (low Emax), dilated LV, high filling pressures and compensatory tachycardia.', o: ['EF ≈ 28 %: EDV and ESV increase; the P-V loop shifts right and narrows.', 'Elevated LV end-diastolic and LA pressures (pulmonary congestion); large a wave.', 'S3 appears during rapid filling; low dP/dt and narrow pulse pressure.'], q: 'What does a third heart sound indicate and why does it occur?', a: 'Rapid filling into a dilated LV with high filling pressure; the wall vibration at the end of rapid filling produces the S3.' },
+      aorticStenosis: { n: 'Severe aortic stenosis', d: 'Calcified valve that opens poorly and obstructs ejection.', o: ['Large LV–aortic gradient (≈50 mmHg peak): LV pressure far exceeds aortic pressure.', 'Ejection is prolonged and pulse pressure is reduced.', 'Crescendo-decrescendo systolic ejection murmur; the valve is drawn with restricted opening.'], q: 'Why can angina occur without epicardial coronary disease?', a: 'O₂ demand rises (hypertrophy, high systolic pressure, long ejection) while supply falls (low diastolic pressure and microvascular compression).' },
+      mitralRegurgitation: { n: 'Severe mitral regurgitation', d: 'Part of the ejected volume flows back into the LA during systole.', o: ['Giant v wave in atrial pressure and raised mean LA pressure.', 'Forward volume is smaller than ejected volume: a “normal-high” EF is misleading.', 'Holosystolic murmur starting with S1; shorter ejection.'], q: 'Why can EF look normal while the heart is failing?', a: 'Because the LV also ejects into the LA, a low-pressure chamber (lower afterload); EF includes the regurgitant volume, but real forward output is lower.' },
+      aorticRegurgitation: { n: 'Severe aortic regurgitation', d: 'Blood returns from the aorta to the LV during diastole.', o: ['Low aortic diastolic pressure and wide pulse pressure.', 'Increased EDV (volume overload) and a large total stroke volume.', 'Decrescendo diastolic murmur after S2; aortic flow shows diastolic reversal.'], q: 'Why is there a wide, bounding (Corrigan) pulse?', a: 'A large stroke volume is ejected into a system that empties quickly in diastole (leak into the LV): systolic pressure rises a lot and diastolic pressure falls.' },
+      atrialFibrillation: { n: 'Atrial fibrillation', d: 'No effective atrial contraction and no P wave (a representative beat with regular rhythm is shown).', o: ['The P wave and the a wave disappear: the LA no longer pushes the final filling.', 'EDV falls slightly as the atrial contribution is lost.', 'Clinically R-R intervals are irregular; here a typical beat is drawn.'], q: 'Why is losing atrial contraction worse tolerated when the LV is stiff?', a: 'A poorly compliant LV relies more on the atrial kick to reach its filling pressure and volume; without it output falls and pulmonary pressures rise.' }
     }
   },
-  "fr": {
-    "badgeZero": "0 DÉPENDANCE · 75 BPM",
-    "heartTitle": "POMPE CARDIAQUE (CŒUR GAUCHE)",
-    "wiggersTitle": "DIAGRAMME DE WIGGERS SYNCHRONISÉ",
-    "scrubHint": "Cliquer ou glisser sur le canevas",
-    "btnPlay": "▶ LECTURE",
-    "btnPause": "⏸ PAUSE",
-    "lblSpeed": "VIT:",
-    "lblAoP": "PRESSION AORTIQUE",
-    "lblLvP": "PRESSION VENTRICULE G.",
-    "lblLaP": "PRESSION OREILLETTE G.",
-    "lblLvV": "VOLUME VENTRICULAIRE",
-    "mitral": "MITRALE",
-    "aortic": "AORTIQUE",
-    "open": "OUVERTE",
-    "closed": "FERMÉE",
-    "phases": {
-      "atrialSystole": {
-        "title": "1. Systole Auriculaire",
-        "desc": "Onde P avant contraction auriculaire (onde a) vers ~120 mL."
-      },
-      "isovolumetricContraction": {
-        "title": "2. Contraction Isovolumétrique",
-        "desc": "Fermeture mitrale (B1) et montée de pression à volume constant."
-      },
-      "ventricularEjection": {
-        "title": "3. Éjection Ventriculaire",
-        "desc": "Ouverture aortique ; le volume passe de 120 mL à 50 mL."
-      },
-      "isovolumetricRelaxation": {
-        "title": "4. Relaxation Isovolumétrique",
-        "desc": "Fermeture aortique (B2, incisure dicrote) à volume fixe (~50 mL)."
-      },
-      "ventricularFilling": {
-        "title": "5. Remplissage Ventriculaire",
-        "desc": "Ouverture mitrale quand la pression ventriculaire passe sous l’auriculaire."
-      }
+  fr: {
+    ui: {
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Cycle cardiaque du cœur gauche · diagramme de Wiggers',
+      lema1: 'La technosphère au service de la biosphère.', lema2: 'La Paix est le Chemin.',
+      caseLabel: 'Cas', controls: 'Conditions hémodynamiques', hr: 'Fréquence cardiaque', preload: 'Précharge (pression veineuse pulmonaire)',
+      afterload: 'Postcharge (résistance périphérique)', contractility: 'Contractilité (Emax)', reset: 'Réinitialiser le cas',
+      bpm: 'bpm', play: 'Lecture', pause: 'Pause', back: 'Reculer de 5 ms', fwd: 'Avancer de 5 ms', speed: 'Vitesse', theme: 'Thème', themeLight: 'Clair', themeDark: 'Sombre', themeAuto: 'Auto',
+      heart: 'Cœur gauche', wiggers: 'Diagramme de Wiggers', hintWig: 'Cliquez ou glissez pour parcourir le cycle · Espace : lecture · ← → : ±5 ms',
+      phaseNow: 'Phase en cours', valves: 'Valves', mitral: 'Mitrale', aortic: 'Aortique', open: 'ouverte', closed: 'fermée',
+      pv: 'Boucle pression-volume du VG', indices: 'Indices hémodynamiques', learn: 'À observer', question: 'Auto-évaluation', showAnswer: 'Afficher la réponse', hideAnswer: 'Masquer la réponse',
+      phases: 'Phases du cycle (cliquer pour y aller)', events: 'Événements valvulaires',
+      disclaimer: 'Modèle pédagogique simplifié (paramètres localisés) avec des valeurs d’adulte au repos. Outil éducatif : ne sert ni au diagnostic ni aux décisions cliniques.',
+      license: 'Logiciel libre AGPL-3.0-or-later', code: 'Code source', cite: 'Comment citer', refs: 'Fondements du modèle',
+      refsText: 'VG et OG en élastance variable dans le temps (Suga et Sagawa, 1973-74) avec relation P-V passive exponentielle ; arbre artériel en Windkessel à 3 éléments (Westerhof et al.) ; valves pilotées par le gradient de pression.',
+      skip: 'Aller au contenu'
+    },
+    idx: { hr: 'Fréquence', sv: 'Volume d’éjection', co: 'Débit cardiaque', edv: 'Volume télédiastolique', esv: 'Volume télésystolique', ef: 'Fraction d’éjection', bp: 'Pression aortique (PAS/PAD)', map: 'Pression artérielle moyenne', pp: 'Pression pulsée', lvedp: 'Pression télédiastolique VG', lvmax: 'Pression systolique max. VG', dpdt: 'dP/dt max. du VG', grad: 'Gradient pic VG–Ao', la: 'Pression moyenne OG', av: 'Ondes a / v de l’OG', mr: 'Fraction régurgitante mitrale', ar: 'Fraction régurgitante aortique', sw: 'Travail systolique', none: '—' },
+    lbl: { lv: 'VG', la: 'OG', ao: 'Aorte', pv: 'Veines pulmonaires', mitral: 'Valve mitrale', aortic: 'Valve aortique', sys: '→ Circulation systémique' },
+    wig: {
+      pPress: 'Pressions (mmHg)', pVol: 'Volume du VG (mL)', pFlow: 'Débit (mL/s)', pEcg: 'ECG (mV)', pPcg: 'Phonocardiogramme', time: 't (s)',
+      ao: 'Aorte', lv: 'VG', la: 'OG', qAo: 'Aortique', qMi: 'Mitral', edv: 'VTD', esv: 'VTS', notch: 'Incisure dicrote',
+      evMVC: 'FM', evAVO: 'OA', evAVC: 'FA', evMVO: 'OM',
+      evLegend: ['FM : fermeture mitrale (B1)', 'OA : ouverture aortique', 'FA : fermeture aortique (B2)', 'OM : ouverture mitrale'],
+      murmur_sys: 'souffle systolique d’éjection', murmur_holo: 'souffle holosystolique', murmur_dia: 'souffle diastolique'
+    },
+    pv: { pvX: 'Volume du VG (mL)', pvY: 'Pression du VG (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VE', ef: 'FE', sw: 'TS', fill: 'Remplissage', ivc: 'Contraction isovolumétrique', ej: 'Éjection', ivr: 'Relaxation isovolumétrique' },
+    phases: [
+      { n: 'Systole auriculaire', d: 'L’oreillette se contracte après l’onde P et complète le remplissage ventriculaire (≈ 20 % au repos) ; elle produit l’onde a. Mitrale ouverte, aortique fermée. Un VG rigide génère un quatrième bruit (B4).' },
+      { n: 'Contraction isovolumétrique', d: 'Après le QRS, le VG se contracte valves fermées : la pression monte brutalement (dP/dt max.) sans changement de volume. La mitrale se ferme (B1) et la phase s’achève quand P_VG dépasse la pression aortique.' },
+      { n: 'Éjection rapide', d: 'La valve aortique s’ouvre et le VG éjecte l’essentiel du volume systolique. Les pressions ventriculaire et aortique atteignent leur maximum, ainsi que le débit aortique. L’OG se remplit (l’onde v commence à croître).' },
+      { n: 'Éjection réduite', d: 'Le débit diminue et la relaxation commence pendant l’onde T. P_VG passe sous la pression aortique, mais l’inertie du sang maintient le flux quelques millisecondes jusqu’à la fermeture de la valve (B2, incisure dicrote).' },
+      { n: 'Relaxation isovolumétrique', d: 'Toutes valves fermées, le VG se relâche : la pression chute sans changement de volume (il reste le volume télésystolique). L’onde v de l’OG culmine ; la phase s’achève quand P_VG < P_OG et la mitrale s’ouvre.' },
+      { n: 'Remplissage rapide', d: 'Mitrale ouverte, le sang accumulé dans l’OG remplit le VG selon le gradient de pression (onde E) : c’est l’essentiel du remplissage. Un B3 signale un remplissage rapide dans un VG dilaté ou à pressions de remplissage élevées.' },
+      { n: 'Diastasis (remplissage lent)', d: 'Les pressions de l’OG et du VG s’égalisent presque et le remplissage est lent, venant directement des veines pulmonaires. C’est la phase la plus raccourcie par la tachycardie.' }
+    ],
+    cases: {
+      normal: { n: 'Normal (adulte sain au repos)', d: 'Référence pour comparer tous les autres cas : FC 75 bpm, contractilité et résistance normales.', o: ['PA ≈ 120/75 mmHg avec une incisure dicrote à la fermeture de la valve aortique.', 'VTD ≈ 120 mL, VTS ≈ 45 mL, FE ≈ 63 %.', 'Les quatre événements valvulaires se succèdent (FM → OA → FA → OM) ; B1 et B2 coïncident avec FM et FA.'], q: 'Pourquoi le sang continue-t-il de couler vers l’aorte alors que la pression du VG est déjà inférieure à la pression aortique ?', a: 'À cause de l’inertie de la colonne sanguine : le flux se poursuit quelques millisecondes contre un gradient adverse jusqu’à son inversion et la fermeture de la valve.' },
+      exercise: { n: 'Exercice dynamique modéré', d: 'FC 115 bpm, contractilité augmentée et vasodilatation musculaire (résistance périphérique plus basse).', o: ['La diastole se raccourcit plus que la systole : la diastasis disparaît presque.', 'Le VTS baisse (Emax plus élevée), la FE monte et le débit cardiaque augmente.', 'La pression pulsée s’élargit car la pression diastolique diminue.'], q: 'Quelle partie du cycle se raccourcit le plus quand la fréquence augmente, et avec quelles conséquences ?', a: 'La diastole. Le temps de remplissage et de perfusion coronaire diminue ; on compense par une relaxation plus rapide et une pression de remplissage plus élevée.' },
+      hypertension: { n: 'Hypertension artérielle', d: 'Résistance périphérique augmentée et artères moins compliantes : postcharge élevée.', o: ['PAS ≈ 145 et PAD ≈ 95 mmHg : tout le tracé aortique se décale vers le haut.', 'Le VG développe plus de pression (pic plus haut) avec un volume systolique un peu plus faible.', 'Le travail systolique augmente (aire de la boucle P-V).'], q: 'Pourquoi une hypertension prolongée finit-elle par provoquer une hypertrophie ventriculaire ?', a: 'La postcharge accrue élève la tension pariétale (loi de Laplace) et le myocarde répond par une hypertrophie concentrique pour la normaliser.' },
+      heartFailure: { n: 'Insuffisance cardiaque systolique', d: 'Contractilité très réduite (Emax basse), VG dilaté, pressions de remplissage élevées et tachycardie compensatrice.', o: ['FE ≈ 28 % : VTD et VTS augmentent ; la boucle P-V se décale vers la droite et s’étrécit.', 'Pressions télédiastoliques du VG et de l’OG élevées (congestion pulmonaire) ; grande onde a.', 'Un B3 apparaît au remplissage rapide ; dP/dt bas et pression pulsée étroite.'], q: 'Que signifie un troisième bruit et pourquoi apparaît-il ?', a: 'Un remplissage rapide dans un VG dilaté, à pression de remplissage élevée ; la vibration de la paroi en fin de remplissage rapide produit le B3.' },
+      aorticStenosis: { n: 'Sténose aortique serrée', d: 'Valve calcifiée qui s’ouvre mal et gêne l’éjection.', o: ['Grand gradient VG–aorte (≈ 50 mmHg au pic) : la pression du VG dépasse largement la pression aortique.', 'L’éjection est prolongée et la pression pulsée réduite.', 'Souffle systolique d’éjection crescendo-decrescendo ; la valve est dessinée avec une ouverture restreinte.'], q: 'Pourquoi une angine de poitrine peut-elle survenir sans maladie coronaire épicardique ?', a: 'La demande en O₂ augmente (hypertrophie, pression systolique élevée, éjection prolongée) tandis que l’apport diminue (pression diastolique basse et compression microvasculaire).' },
+      mitralRegurgitation: { n: 'Insuffisance mitrale sévère', d: 'Une partie du volume éjecté retourne dans l’OG pendant la systole.', o: ['Onde v géante dans la pression auriculaire et pression moyenne de l’OG élevée.', 'Le volume antérograde est inférieur au volume éjecté : une FE « normale-haute » est trompeuse.', 'Souffle holosystolique débutant avec B1 ; éjection plus courte.'], q: 'Pourquoi la FE peut-elle sembler normale alors que le cœur défaille ?', a: 'Parce que le VG éjecte aussi vers l’OG, cavité à basse pression (postcharge moindre) ; la FE inclut le volume régurgité, mais le débit antérograde réel est plus faible.' },
+      aorticRegurgitation: { n: 'Insuffisance aortique sévère', d: 'Le sang retourne de l’aorte vers le VG pendant la diastole.', o: ['Pression diastolique aortique basse et pression pulsée large.', 'VTD augmenté (surcharge volumique) et grand volume systolique total.', 'Souffle diastolique decrescendo après B2 ; le débit aortique montre un reflux diastolique.'], q: 'Pourquoi observe-t-on un pouls ample et bondissant (de Corrigan) ?', a: 'Un grand volume systolique est éjecté dans un système qui se vide vite en diastole (fuite vers le VG) : la systolique monte beaucoup et la diastolique chute.' },
+      atrialFibrillation: { n: 'Fibrillation auriculaire', d: 'Pas de contraction auriculaire efficace ni d’onde P (un battement représentatif à rythme régulier est affiché).', o: ['L’onde P et l’onde a disparaissent : l’OG ne pousse plus le remplissage final.', 'Le VTD baisse légèrement avec la perte de la contribution auriculaire.', 'En clinique, les intervalles R-R sont irréguliers ; ici un battement type est dessiné.'], q: 'Pourquoi la perte de la contraction auriculaire est-elle moins bien tolérée si le VG est rigide ?', a: 'Un VG peu compliant dépend davantage de la systole auriculaire pour atteindre sa pression et son volume de remplissage ; sans elle, le débit chute et les pressions pulmonaires montent.' }
     }
   }
 };
 
-export function translatePage(lang) {
-  const dict = I18N[lang] || I18N.es;
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
-  });
+/** Etiquetas de los lienzos para un idioma. */
+export function canvasLabels(lang) {
+  const l = I18N[lang] || I18N.es;
+  return { heart: l.lbl, wig: l.wig, pv: l.pv };
 }

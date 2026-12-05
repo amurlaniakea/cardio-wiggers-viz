@@ -42,7 +42,7 @@ export const SLIDERS = {
   hr: { min: 40, max: 120, step: 1 },
   preload: { min: 4, max: 24, step: 0.5 },      // Ppv, mmHg
   afterload: { min: 0.5, max: 2.0, step: 0.05 },// multiplicador de Rp
-  contractility: { min: 0.3, max: 2.2, step: 0.05 } // multiplicador de Emax
+  contractility: { min: 0.4, max: 2.2, step: 0.05 } // multiplicador de Emax
 };
 
 export function caseDefaults(id) {
