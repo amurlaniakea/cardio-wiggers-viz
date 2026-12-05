@@ -74,7 +74,10 @@ export function evaluateCardiacCycle(rawT) {
 }
 
 export function sampleFullCycle(steps = 400) {
-  return Array.from({ length: steps + 1 }, (_, i) =>
-    evaluateCardiacCycle((i / steps) * CYCLE_DURATION)
-  );
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const s = evaluateCardiacCycle((i / steps) * CYCLE_DURATION);
+    // La última muestra cae en t = CYCLE_DURATION: evaluateCardiacCycle la envuelve a 0
+    // (mismo valor por continuidad), pero el eje X debe terminar en CYCLE_DURATION.
+    return i === steps ? { ...s, t: CYCLE_DURATION } : s;
+  });
 }

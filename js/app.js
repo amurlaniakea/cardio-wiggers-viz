@@ -71,18 +71,21 @@ function drawCurve(samples, getter, color, x0, plotW, y0, h, minV, maxV) {
 }
 function drawWiggersCanvas(d) {
   const w = canvas.clientWidth || 700, h = canvas.clientHeight || 430;
-  const x0 = 54, plotW = Math.max(10, w - 74), pH = h * 0.48, vH = h * 0.22, sH = h * 0.16;
+  const top = 18, gap = 10, bottom = 12;
+  const usable = Math.max(100, h - top - bottom - 3 * gap);
+  const x0 = 54, plotW = Math.max(10, w - 74);
+  const pH = usable * 0.46, vH = usable * 0.22, sH = usable * 0.16;
   ctx.clearRect(0, 0, w, h);
   ctx.strokeStyle = '#141e30'; ctx.lineWidth = 1;
   [0, 40, 80, 120].forEach((p) => {
-    const y = 18 + pH - (p / 140) * pH;
+    const y = top + pH - (p / 140) * pH;
     ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + plotW, y); ctx.stroke();
     ctx.fillStyle = '#7c8da6'; ctx.font = '10px monospace'; ctx.fillText(`${p}`, 14, y + 3);
   });
-  const vY0 = 18 + pH + 14, ecgY0 = vY0 + vH + 10, phY0 = ecgY0 + sH + 8;
-  drawCurve(state.samples, (s) => s.aoP, '#ff2a6d', x0, plotW, 18, pH, 0, 140);
-  drawCurve(state.samples, (s) => s.lvP, '#00f3ff', x0, plotW, 18, pH, 0, 140);
-  drawCurve(state.samples, (s) => s.laP, '#fcee09', x0, plotW, 18, pH, 0, 140);
+  const vY0 = top + pH + gap, ecgY0 = vY0 + vH + gap, phY0 = ecgY0 + sH + gap;
+  drawCurve(state.samples, (s) => s.aoP, '#ff2a6d', x0, plotW, top, pH, 0, 140);
+  drawCurve(state.samples, (s) => s.lvP, '#00f3ff', x0, plotW, top, pH, 0, 140);
+  drawCurve(state.samples, (s) => s.laP, '#fcee09', x0, plotW, top, pH, 0, 140);
   drawCurve(state.samples, (s) => s.lvV, '#05ffa1', x0, plotW, vY0, vH, 40, 130);
   drawCurve(state.samples, (s) => s.ecg, '#39ff14', x0, plotW, ecgY0, sH, -0.5, 1.5);
   drawCurve(state.samples, (s) => s.phono, '#b967ff', x0, plotW, phY0, sH, -1.2, 1.2);
