@@ -1,0 +1,11 @@
+{
+  "name": "cardio-wiggers-viz",
+  "version": "0.2.0",
+  "description": "Simulador educativo del ciclo cardíaco del corazón izquierdo con diagrama de Wiggers, bucle presión-volumen y casos clínicos (ES/EN/FR, sin dependencias).",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "author": "Pedro Sordo Martínez <amurlaniakea@gmail.com>",
+  "repository": { "type": "git", "url": "git+https://github.com/amurlaniakea/cardio-wiggers-viz.git" },
+  "scripts": { "test": "node --test tests/*.test.js" }
+}
