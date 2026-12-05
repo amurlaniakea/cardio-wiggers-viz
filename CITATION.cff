@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+cff-version: 1.2.0
+message: "Si usas este software en docencia o investigación, cítalo con estos metadatos."
+type: software
+title: "Cardio-Wiggers-Viz: simulador educativo del ciclo cardíaco y del diagrama de Wiggers"
+abstract: >-
+  Simulador interactivo, sin dependencias y en español, inglés y francés, del ciclo cardíaco del corazón
+  izquierdo. Un modelo hemodinámico de parámetros concentrados (elastancia variable, válvulas gobernadas
+  por presión y Windkessel de tres elementos) genera el diagrama de Wiggers, el bucle presión-volumen y
+  ocho casos clínicos para la enseñanza de fisiología y medicina.
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    email: amurlaniakea@gmail.com
+version: 0.2.0
+date-released: "2026-12-05"
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/amurlaniakea/cardio-wiggers-viz"
+url: "https://amurlaniakea.github.io/cardio-wiggers-viz/"
+keywords:
+  - diagrama de Wiggers
+  - ciclo cardíaco
+  - fisiología cardiovascular
+  - educación médica
+  - bucle presión-volumen
+  - Wiggers diagram
+  - cardiac cycle
+  - medical education

@@ -1,0 +1,16 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Salida de construcción y temporales
+_site/
+*.log
+*.tmp
+.cache/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
