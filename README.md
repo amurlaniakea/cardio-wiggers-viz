@@ -126,6 +126,12 @@ Educational use only. Live demo above; see `docs/MODELO.md` for the model.
 [GNU AGPL-3.0-or-later](LICENSE). Si ofreces una versión modificada como servicio en red, debes ofrecer su código
 fuente a los usuarios.
 
+## 📧 Contacto
+
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
+
 ---
 
 *Tecnósfera al servicio de la Biósfera. · La Paz Es El Camino.*
