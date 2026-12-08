@@ -100,7 +100,7 @@ Si lo usas en docencia o investigación, cita el repositorio (hay metadatos en [
   author  = {Sordo Martínez, Pedro},
   title   = {Cardio-Wiggers-Viz: simulador educativo del ciclo cardíaco y del diagrama de Wiggers},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/amurlaniakea/cardio-wiggers-viz},
   license = {AGPL-3.0-or-later}
 }

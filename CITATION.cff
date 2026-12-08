@@ -13,8 +13,8 @@ authors:
   - family-names: "Sordo Martínez"
     given-names: "Pedro"
     email: amurlaniakea@gmail.com
-version: 0.2.0
-date-released: "2026-12-05"
+version: 0.2.1
+date-released: "2026-12-08"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/amurlaniakea/cardio-wiggers-viz"
 url: "https://amurlaniakea.github.io/cardio-wiggers-viz/"
