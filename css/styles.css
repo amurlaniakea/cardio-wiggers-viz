@@ -122,3 +122,6 @@ canvas { display: block; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print { .tools, .transport, .ctrls { display: none; } body { background: #fff; } .card { box-shadow: none; } }
+
+.sign-brand { text-decoration: none; }
+.sign-brand:hover span, .sign-brand:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }

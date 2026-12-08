@@ -35,7 +35,7 @@ describe('Estándar del repositorio', () => {
   it('el sitio no depende de nada externo (cero dependencias, sin CDN)', () => {
     for (const f of files.filter((x) => /\/(index\.html|css\/.*\.css|js\/.*\.js)$/.test(x))) {
       const t = readFileSync(f, 'utf8');
-      assert.ok(!/(src|href)\s*=\s*["']https?:\/\/(?!github\.com\/amurlaniakea)/.test(t), `${f}: recurso externo`);
+      assert.ok(!/(?:\bsrc\s*=\s*|<link\b[^>]*\bhref\s*=\s*)["']https?:\/\//i.test(t), `${f}: recurso externo cargado (los enlaces <a> sí se permiten)`);
       assert.ok(!/@import\s+url\(["']?https?:/.test(t), `${f}: @import externo`);
     }
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));

@@ -140,4 +140,4 @@ fuente a los usuarios.
 
 *Tecnósfera al servicio de la Biósfera. · La Paz Es El Camino.*
 
-© 2026 Pedro Sordo Martínez · **MagoPredator SPAIN**
+© 2026 Pedro Sordo Martínez · [**MagoPredator SPAIN**](https://dev.to/magopredator)
