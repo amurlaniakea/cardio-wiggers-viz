@@ -7,6 +7,7 @@
 [![Pages](https://github.com/amurlaniakea/cardio-wiggers-viz/actions/workflows/pages.yml/badge.svg)](https://amurlaniakea.github.io/cardio-wiggers-viz/)
 [![Licencia: AGPL-3.0-or-later](https://img.shields.io/badge/licencia-AGPL--3.0--or--later-blue.svg)](LICENSE)
 ![Dependencias: 0](https://img.shields.io/badge/dependencias-0-brightgreen.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24965678.svg)](https://doi.org/10.5281/zenodo.24965678)
 
 **Simulador educativo del ciclo cardíaco del corazón izquierdo.** Un modelo hemodinámico real —no una animación
 dibujada a mano— genera el **diagrama de Wiggers**, el **bucle presión-volumen** y ocho **casos clínicos**, con un
@@ -102,9 +103,12 @@ Si lo usas en docencia o investigación, cita el repositorio (hay metadatos en [
   year    = {2026},
   version = {0.2.1},
   url     = {https://github.com/amurlaniakea/cardio-wiggers-viz},
+  doi     = {10.5281/zenodo.24965678},
   license = {AGPL-3.0-or-later}
 }
 ```
+
+**DOI.** Cita de todas las versiones: [10.5281/zenodo.24965678](https://doi.org/10.5281/zenodo.24965678) (siempre resuelve a la última). Versión v0.2.1: [10.5281/zenodo.24965679](https://doi.org/10.5281/zenodo.24965679).
 
 ## Referencias
 

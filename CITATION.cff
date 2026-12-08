@@ -16,6 +16,14 @@ authors:
 version: 0.2.1
 date-released: "2026-12-08"
 license: AGPL-3.0-or-later
+doi: 10.5281/zenodo.24965678
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24965679
+    description: "DOI de la versión v0.2.1 en Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.24965678
+    description: "DOI de concepto: representa todas las versiones y resuelve a la última"
 repository-code: "https://github.com/amurlaniakea/cardio-wiggers-viz"
 url: "https://amurlaniakea.github.io/cardio-wiggers-viz/"
 keywords:
