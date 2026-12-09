@@ -4,7 +4,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CASE_IDS, SLIDERS, buildParams, caseDefaults, simulate, analyze, sampleAt, espvr, edpvr
+  CASE_IDS, SLIDERS, buildParams, caseDefaults, simulate, analyze, sampleAt, espvr, edpvr, solveCase
 } from '../js/cardiac-model.js';
 
 const cache = new Map();
@@ -203,3 +203,101 @@ describe('Relaciones P-V y utilidades', () => {
     assert.ok(mid.plv >= Math.min(sampleAt(d, 0.3).plv, sampleAt(d, 0.301).plv) - 1e-9);
   });
 });
+
+/* ───────────── Corazón derecho acoplado al izquierdo ───────────── */
+
+const bcache = new Map();
+const runB = (id, sl) => { const k = id + JSON.stringify(sl || {}); if (!bcache.has(k)) bcache.set(k, solveCase(id, sl)); return bcache.get(k); };
+const integral = (arr, dt, f = 0, g = arr.length - 1) => { let t = 0; for (let i = f; i < g; i++) t += arr[i] * dt; return t; };
+
+describe('Corazón derecho: adulto sano en reposo', () => {
+  const { aR, aL, dR, dL } = runB('normal');
+  it('presiones, volúmenes y fracción de eyección del VD', () => {
+    within(aR.idx.lvMax, 18, 32, 'PVD sistólica'); within(aR.idx.lvedp, 1, 8, 'PTDVD');
+    within(aR.idx.sbp, 18, 32, 'PAP sistólica'); within(aR.idx.dbp, 6, 15, 'PAP diastólica'); within(aR.idx.map, 10, 20, 'PAP media');
+    within(aR.idx.edv, 110, 150, 'VTD del VD'); within(aR.idx.esv, 40, 70, 'VTS del VD'); within(aR.idx.ef, 0.5, 0.68, 'FE del VD');
+    within(aR.idx.laMean, 1, 7, 'PAD media'); assert.ok(aR.idx.gradPeak < 8, 'gradiente VD–pulmonar normal');
+  });
+  it('ondas a y v de la aurícula derecha (pulso venoso)', () => {
+    assert.ok(aR.idx.aWave > aR.idx.laMean + 0.5 && aR.idx.vWave > aR.idx.laMean + 0.5);
+  });
+  it('los ventrículos están en serie: el VS del VD iguala al retorno pulmonar del VI', () => {
+    assert.ok(Math.abs(aR.idx.svFwd - aL.idx.svFwd) < 1.5, `VS VD ${aR.idx.svFwd.toFixed(1)} vs VI ${aL.idx.svFwd.toFixed(1)}`);
+    assert.ok(Math.abs(integral(dR.qpv, dR.dt) - integral(dR.qa, dR.dt)) < 0.6, 'masa en el lado derecho');
+  });
+  it('orden de eventos y relaciones con el lado izquierdo (S1 y S2 desdoblados)', () => {
+    const e = aR.events, l = aL.events;
+    assert.ok(e.MVC <= e.AVO && e.AVO < e.AVC && e.AVC <= e.MVO, 'CT ≤ AP < CP ≤ AT');
+    assert.ok(e.AVO - e.MVC < l.AVO - l.MVC, 'la contracción isovolumétrica derecha es más corta');
+    within((e.MVC - l.MVC) * 1000, 0, 40, 'T1 tras M1 (ms)'); within((e.AVC - l.AVC) * 1000, 0, 60, 'P2 tras A2 (ms)');
+  });
+  it('las válvulas derechas se rigen por gradiente de presión', () => {
+    for (let i = 0; i <= dR.n; i++) {
+      if (dR.aoOpen[i] < 0.5) assert.ok(dR.plv[i] <= dR.pc[i] + 0.5, `pulmonar cerrada con P_VD > P_AP en ${i} ms`);
+      if (dR.qmf[i] > 0) assert.ok(dR.pla[i] > dR.plv[i], `tricúspide abierta sin gradiente en ${i} ms`);
+    }
+  });
+  it('el fonocardiograma contiene los sonidos de ambos lados', () => {
+    assert.strictEqual(dL.pcg, dR.pcg);
+    const w = (t) => dL.pcg[Math.round(t / dL.dt)];
+    let e1 = 0, e0 = 0; for (let i = Math.round(aL.events.MVC / dL.dt); i < Math.round((aR.events.MVC + 0.05) / dL.dt); i++) e1 += dL.pcg[i] ** 2;
+    for (let i = Math.round(0.3 / dL.dt); i < Math.round(0.4 / dL.dt); i++) e0 += dL.pcg[i] ** 2;
+    assert.ok(e1 > 5 * e0 && Number.isFinite(w(0.2)));
+  });
+});
+
+describe('Corazón derecho: casos clínicos', () => {
+  const n = runB('normal');
+  it('el lado izquierdo no cambia cuando solo enferma el derecho (hipertensión pulmonar)', () => {
+    const h = runB('pulmonaryHypertension');
+    assert.ok(Math.abs(h.aL.idx.svFwd - n.aL.idx.svFwd) < 1.5 && Math.abs(h.aL.idx.sbp - n.aL.idx.sbp) < 2);
+  });
+  it('hipertensión pulmonar precapilar: PAP media > 25 y PVD sistólica > 40', () => {
+    const r = runB('pulmonaryHypertension').aR.idx;
+    assert.ok(r.map > 25 && r.lvMax > 40 && r.laMean < 7 && r.dbp > n.aR.idx.dbp + 8);
+  });
+  it('la insuficiencia cardíaca izquierda eleva la presión pulmonar (hipertensión poscapilar emergente)', () => {
+    const r = runB('heartFailure').aR.idx;
+    assert.ok(r.map > 19 && r.dbp > 14 && runB('heartFailure').aR.idx.svFwd < n.aR.idx.svFwd);
+    assert.ok(runB('mitralRegurgitation').aR.idx.map > n.aR.idx.map + 1.5);
+  });
+  it('fallo del VD: AD elevada con onda a grande, presiones pulmonares igualadas y caída del gasto izquierdo', () => {
+    const f = runB('rightHeartFailure'), r = f.aR.idx;
+    assert.ok(r.laMean > n.aR.idx.laMean + 4 && r.aWave > 14 && r.ef < 0.3 && r.edv > 150);
+    assert.ok(r.sbp - r.dbp < 10, 'presión de pulso pulmonar estrecha');
+    assert.ok(f.ppvEff < f.pL.Ppv || f.aL.idx.svFwd < n.aL.idx.svFwd - 8, 'interdependencia: el VI se llena menos');
+    assert.ok(f.aL.idx.sbp < n.aL.idx.sbp - 10);
+  });
+  it('embolia pulmonar masiva: PAP media > 28, VD dilatado y shock obstructivo por interdependencia', () => {
+    const e = runB('pulmonaryEmbolism'), r = e.aR.idx;
+    assert.ok(r.map > 28 && r.edv > n.aR.idx.edv && r.ef < 0.45 && r.laMean > n.aR.idx.laMean + 1.5);
+    assert.ok(e.ppvEff < 10, `precarga efectiva del VI ${e.ppvEff.toFixed(1)}`);
+    assert.ok(e.aL.idx.svFwd < n.aL.idx.svFwd - 20 && e.aL.idx.sbp < n.aL.idx.sbp - 15);
+  });
+  it('insuficiencia tricúspide: fracción regurgitante, AD y VD dilatados, ondas auriculares altas y soplo holosistólico', () => {
+    const t = runB('tricuspidRegurgitation'), r = t.aR.idx;
+    assert.ok(r.mrFraction > 0.2 && r.mrFraction < 0.55 && r.edv > 150 && r.laMean > n.aR.idx.laMean + 3 && r.vWave > 10);
+    const w = (x) => energy(x.dL.pcg, x.dL, x.aR.events.MVC + 0.03, x.aR.events.AVC - 0.03);
+    assert.ok(w(t) > 3 * w(n), 'soplo holosistólico');
+  });
+  it('la presión venosa pulmonar y el gasto compartido se mantienen coherentes en los doce casos', () => {
+    for (const id of CASE_IDS) {
+      const r = runB(id);
+      assert.ok(r.dR.beats < 90 && r.aR && r.aL, `${id}: sin convergencia`);
+      assert.ok(Math.abs(r.dR.beatSv - r.svTarget) < 1.5 || r.limited, `${id}: gastos desiguales`);
+      assert.ok(r.dR.pcg.every(Number.isFinite) && r.dR.plv.every(Number.isFinite), `${id}: valores no finitos`);
+    }
+  });
+});
+
+describe('Corazón derecho: controles', () => {
+  const n = runB('normal').aR.idx;
+  it('↑ resistencia vascular pulmonar → ↑ PAP; ↓ contractilidad del VD → ↑ VTS', () => {
+    assert.ok(runB('normal', { pvr: 3 }).aR.idx.map > n.map + 6);
+    assert.ok(runB('normal', { rvcontractility: 0.5 }).aR.idx.esv > n.esv + 10);
+  });
+  it('la precarga del VI se traslada a la presión pulmonar (poscarga del VD)', () => {
+    assert.ok(runB('normal', { preload: 18 }).aR.idx.map > n.map + 5);
+  });
+});
+

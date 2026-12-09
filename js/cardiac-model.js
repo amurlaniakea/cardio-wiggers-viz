@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
 //
-// Modelo hemodinámico de parámetros concentrados del corazón izquierdo.
-//   · VI y AI: elastancia variable en el tiempo (Suga & Sagawa) con relación P-V pasiva exponencial.
+// Modelo hemodinámico de parámetros concentrados del corazón izquierdo y derecho.
+//   · VI, AI, VD y AD: elastancia variable en el tiempo (Suga & Sagawa) con relación P-V pasiva exponencial.
 //   · Válvulas: la mitral es un diodo con resistencia; la aórtica incluye inertancia y caída de
 //     presión cuadrática. Abren y cierran por GRADIENTE DE PRESIÓN, no por tiempos fijos.
-//   · Sistema arterial: Windkessel de 3 elementos (Zc, C, Rp) de Westerhof.
+//   · Circulación sistémica y pulmonar: Windkessel de 3 elementos (Zc, C, R) de Westerhof.
+//   · Corazón derecho: misma topología que el izquierdo (AD → tricúspide → VD → pulmonar → arteria
+//     pulmonar → resistencia pulmonar → venas pulmonares). Se acopla en serie al izquierdo: la presión de
+//     llenado del lado derecho se ajusta latido a latido hasta que el gasto del VD iguala al retorno
+//     pulmonar del VI; si el VD no puede enviar tanto, el llenado del VI disminuye (interdependencia).
 // Unidades: mmHg, mL, s. Modelo didáctico en reposo; no es específico de paciente.
 
 export const CASE_IDS = [
   'normal', 'exercise', 'hypertension', 'heartFailure',
-  'aorticStenosis', 'mitralRegurgitation', 'aorticRegurgitation', 'atrialFibrillation'
+  'aorticStenosis', 'mitralRegurgitation', 'aorticRegurgitation', 'atrialFibrillation',
+  'pulmonaryHypertension', 'rightHeartFailure', 'pulmonaryEmbolism', 'tricuspidRegurgitation'
 ];
 
 // Parámetros de un adulto sano en reposo (calibrados con tests/cardiac-model.test.js).
@@ -34,20 +39,46 @@ export const CASES = {
   aorticStenosis: { Ka: 2.6e-4 },
   mitralRegurgitation: { Rmr: 0.5, EaMin: 0.35, EaMax: 0.9, Ppv: 15, Rp: 1.0 },
   aorticRegurgitation: { Rar: 0.7, Rp: 1.3 },
-  atrialFibrillation: { atrial: false, hr: 85 }
+  atrialFibrillation: { atrial: false, hr: 85 },
+  pulmonaryHypertension: {},
+  rightHeartFailure: { hr: 88 },
+  pulmonaryEmbolism: { hr: 108 },
+  tricuspidRegurgitation: {}
 };
+
+// Corazón derecho de un adulto sano en reposo. Misma estructura que el izquierdo:
+// Rsv = resistencia venosa sistémica de entrada a la AD · Rt/Rtr = tricúspide (directa/regurgitante)
+// Rp0/Kp/Lp = válvula pulmonar · Zcp/Cpa/PVR = Windkessel pulmonar · dDelay/dTpk = retraso mecánico del VD.
+const BASE_R = {
+  V0: 22, Es: 0.55, Aed: 0.26, Bed: 0.025,
+  V0a: 10, EaMin: 0.16, EaMax: 0.60,
+  Rsv: 0.03, Rt: 0.006, Rtr: 0,
+  Rp0: 0.0015, Kp: 5.0e-6, Lp: 1.5e-4, Rpr: 0,
+  Zcp: 0.008, Cpa: 4.0, PVR: 0.04,
+  dDelay: 0.020, dTpk: 0.010,
+  psvMax: 30            // presión de llenado máxima de la AD (límite pericárdico/de volumen)
+};
+const CASES_R = {
+  pulmonaryHypertension: { PVR: 0.25, Cpa: 2.2, Es: 1.30 },
+  rightHeartFailure: { Es: 0.16, V0: 30, Bed: 0.031, psvMax: 15 },
+  pulmonaryEmbolism: { PVR: 0.30, Cpa: 2.5, Bed: 0.032, psvMax: 11 },
+  tricuspidRegurgitation: { Rtr: 0.08, EaMin: 0.13, EaMax: 0.34 }
+};
+export const RIGHT_CASES = Object.keys(CASES_R);
 
 // Rangos de los controles deslizantes (multiplicadores relativos al caso).
 export const SLIDERS = {
   hr: { min: 40, max: 120, step: 1 },
   preload: { min: 4, max: 24, step: 0.5 },      // Ppv, mmHg
   afterload: { min: 0.5, max: 2.0, step: 0.05 },// multiplicador de Rp
-  contractility: { min: 0.4, max: 2.2, step: 0.05 } // multiplicador de Emax
+  contractility: { min: 0.4, max: 2.2, step: 0.05 }, // multiplicador de Emax
+  pvr: { min: 0.5, max: 6, step: 0.1 },              // multiplicador de la resistencia vascular pulmonar
+  rvcontractility: { min: 0.3, max: 2.0, step: 0.05 } // multiplicador de Emax del VD
 };
 
 export function caseDefaults(id) {
   const c = { ...BASE, ...(CASES[id] || {}) };
-  return { hr: c.hr, preload: c.Ppv, afterload: 1, contractility: 1 };
+  return { hr: c.hr, preload: c.Ppv, afterload: 1, contractility: 1, pvr: 1, rvcontractility: 1 };
 }
 
 export function buildParams(id, sl = {}) {
@@ -68,6 +99,20 @@ export function buildParams(id, sl = {}) {
   };
 }
 
+/** Parámetros del corazón derecho: reutilizan la estructura del izquierdo (misma ecuación de estado). */
+export function buildRightParams(pL, id, sl = {}) {
+  const c = { ...BASE_R, ...(CASES_R[id] || {}) };
+  return {
+    ...pL, s3: false, a1: 0.7, a2: 0.45,
+    V0: c.V0, Es: c.Es * (sl.rvcontractility ?? 1), Aed: c.Aed, Bed: c.Bed,
+    V0a: c.V0a, EaMin: c.EaMin, EaMax: c.EaMax,
+    Ppv: 6.4, Rpv: c.Rsv,                       // presión venosa sistémica (se resuelve) y su resistencia
+    Rm: c.Rt, Rmr: c.Rtr, Ra0: c.Rp0, Ka: c.Kp, La: c.Lp, Rar: c.Rpr,
+    Zc: c.Zcp, Cao: c.Cpa, Rp: c.PVR * (sl.pvr ?? 1), Pven: pL.Ppv,   // presión de las venas pulmonares
+    delayEM: pL.delayEM + c.dDelay, Tpk: pL.Tpk + c.dTpk * pL.k, rise: 0.9, psvMax: c.psvMax, side: 'right'
+  };
+}
+
 const TWO_PI = 2 * Math.PI;
 const gauss = (t, c, w, a) => a * Math.exp(-0.5 * ((t - c) / w) ** 2);
 
@@ -78,7 +123,7 @@ function atrialAct(tau, p) {
 }
 function ventAct1(x, p) {
   if (x < 0) return 0;
-  if (x <= p.Tpk) return Math.pow(Math.sin(0.5 * Math.PI * x / p.Tpk), 1.3);
+  if (x <= p.Tpk) return Math.pow(Math.sin(0.5 * Math.PI * x / p.Tpk), p.rise ?? 1.3);
   const y = x - p.Tpk;
   return y < p.Trel ? 0.5 * (1 + Math.cos(Math.PI * y / p.Trel)) : 0;
 }
@@ -129,27 +174,43 @@ function rk4(tau, y, h, p, st) {
 
 // Simula latidos hasta alcanzar el régimen estacionario y devuelve el último latido muestreado.
 export function simulate(p, opts = {}) {
-  const nInt = 2 * Math.round(p.T / 0.001);          // pasos de integración (h ≈ 0,5 ms)
+  const sub = opts.coarse ? 1 : 2;                   // pasos de integración por muestra (h = 1 ms o 0,5 ms)
+  const nInt = sub * Math.round(p.T / 0.001);
   const h = p.T / nInt;
-  const y = [110, 85, 0, 50], st = { ao: false };
-  let prev = null, beats = 0;
+  const y = opts.y0 ? opts.y0.slice() : [110, 85, 0, 50], st = { ao: false };
+  let prev = null, beats = 0, ctl = null;
   const maxBeats = opts.maxBeats || 80;
+  if (opts.target != null) {            // lado derecho: la presión de llenado se ajusta hasta igualar el gasto
+    p = { ...p, Ppv: opts.ppv0 ?? p.Ppv }; ctl = { target: opts.target, max: opts.maxPpv || 30, slope: 6, prev: null, limited: false, err: 1 };
+  }
   while (beats < maxBeats) {
-    for (let i = 0; i < nInt; i++) rk4(i * h, y, h, p, st);
+    let sv = 0;
+    for (let i = 0; i < nInt; i++) { rk4(i * h, y, h, p, st); sv += y[2] * h; }
     beats++;
+    let moved = 0;
+    if (ctl) {
+      ctl.err = ctl.target - sv;
+      if (ctl.prev && Math.abs(p.Ppv - ctl.prev.ppv) > 1e-7) {
+        const sl = (sv - ctl.prev.sv) / (p.Ppv - ctl.prev.ppv); if (sl > 0.3) ctl.slope = sl;
+      }
+      ctl.prev = { sv, ppv: p.Ppv };
+      let nx = Math.min(ctl.max, Math.max(0.3, p.Ppv + Math.max(-4, Math.min(4, ctl.err / ctl.slope))));
+      ctl.limited = nx >= ctl.max - 1e-9 && ctl.err > 0.3;
+      moved = Math.abs(nx - p.Ppv); p.Ppv = nx;
+    }
     if (prev && Math.abs(y[0] - prev[0]) < 0.0005 && Math.abs(y[1] - prev[1]) < 0.0005 &&
-        Math.abs(y[3] - prev[3]) < 0.0005) break;
+        Math.abs(y[3] - prev[3]) < 0.0005 && (!ctl || (Math.abs(ctl.err) < 0.02 && moved < 1e-4) || ctl.limited && moved < 1e-9)) break;
     prev = y.slice();
   }
-  const n = nInt / 2;
+  const n = nInt / sub;
   const F = () => new Float64Array(n + 1);
   const d = { n, T: p.T, dt: p.T / n, beats, p,
     t: F(), plv: F(), pla: F(), pao: F(), pc: F(), vlv: F(), vla: F(),
     aoOpen: F(), qaf: F(), qleak: F(), qmf: F(), qmr: F(), qpv: F(), qa: F(), qm: F(), elas: F() };
   const o = [0, 0, 0, 0];
   for (let i = 0; i <= nInt; i++) {
-    if (i % 2 === 0) {
-      const j = i / 2, tau = i * h;
+    if (i % sub === 0) {
+      const j = i / sub, tau = i * h;
       const a = deriv(tau, y, p, o, st);
       d.t[j] = tau; d.plv[j] = a.Plv; d.pla[j] = a.Pla; d.pc[j] = y[1];
       d.pao[j] = y[1] + p.Zc * y[2]; d.vlv[j] = y[0]; d.vla[j] = y[3];
@@ -158,6 +219,7 @@ export function simulate(p, opts = {}) {
     }
     if (i < nInt) rk4(i * h, y, h, p, st);
   }
+  d.yEnd = y.slice(); d.beatSv = ctl ? ctl.target - ctl.err : null; d.limited = ctl ? ctl.limited : false; d.ppvSolved = p.Ppv;
   addSignals(d, p);
   return d;
 }
@@ -170,10 +232,16 @@ const argmax = (a, from, to) => { let m = from; for (let i = from; i <= to; i++)
 
 export function findEvents(d) {
   const n = d.n, thr = 0.5;
-  const iAVO = firstWhere(d.aoOpen, (v) => v > 0.5, 0, n);
+  // La apertura de la válvula de salida se busca desde el inicio de la activación ventricular: con presión
+  // telediastólica ≥ presión diastólica arterial (fallo del VD) la válvula puede abrirse antes de la sístole.
+  const iAct0 = Math.max(0, firstWhere(d.elas, (v) => v > 0.004, 0, n));
+  const iAVO = firstWhere(d.aoOpen, (v) => v > 0.5, iAct0, n);
   if (iAVO < 0) return null;
   let iAVC = firstWhere(d.aoOpen, (v) => v < 0.5, iAVO, n); if (iAVC < 0) iAVC = n;
-  const iMVC = lastWhere(d.qmf, (v) => v > thr, 0, iAVO);
+  // El cierre de la válvula auriculoventricular no ocurre antes de que empiece la activación ventricular,
+  // aunque el flujo ya se haya detenido por equilibrio de presiones (llenado casi completo).
+  const iAct = firstWhere(d.elas, (v) => v > 0.004, 0, iAVO);
+  const iMVC = Math.max(lastWhere(d.qmf, (v) => v > thr, 0, iAVO), iAct < 0 ? 0 : iAct);
   const iMVO = firstWhere(d.qmf, (v) => v > thr, iAVC, n);
   return { iMVC: Math.max(0, iMVC), iAVO, iAVC, iMVO: iMVO < 0 ? n : iMVO };
 }
@@ -244,8 +312,9 @@ function addSignals(d, p) {
     d.ecg[i] = e;
   }
   if (!ev) return;
-  const bursts = [{ t0: ev.iMVC * dt, a: 1.0, f: 60, tau: 0.022 },
-                  { t0: ev.iAVC * dt + 0.004, a: 0.8, f: 92, tau: 0.018 }];
+  const a1 = p.a1 ?? 1, a2 = p.a2 ?? 0.8, fs = p.side === 'right' ? 0.85 : 1;
+  const bursts = [{ t0: ev.iMVC * dt, a: a1, f: 60 * fs, tau: 0.022 },
+                  { t0: ev.iAVC * dt + 0.004, a: a2, f: 92 * fs, tau: 0.018 }];
   if (p.s3) bursts.push({ t0: Math.min(ev.iMVO * dt + 0.04, T - 0.04), a: 0.5, f: 34, tau: 0.04 });   // S3: llenado rápido
   const fr = [95, 130, 170, 210, 250, 290].map((f) => Math.max(1, Math.round(f * T)) / T);
   for (let i = 0; i <= n; i++) {
@@ -271,3 +340,35 @@ export function sampleAt(d, t) {
 // Relaciones P-V de referencia para el diagrama (ESPVR y EDPVR)
 export function espvr(p, V) { return p.Es * (V - p.V0); }
 export function edpvr(p, V) { return p.Aed * (Math.exp(p.Bed * (V - p.V0)) - 1); }
+
+/* ───────────── Acoplamiento biventricular ───────────── */
+
+const strokeOf = (d, key) => { let s = 0; for (let i = 0; i < d.n; i++) s += d[key][i] * d.dt; return s; };
+
+/**
+ * Resuelve el corazón izquierdo y el derecho acoplados en serie.
+ *  1. Se simula el VI con su precarga (presión venosa pulmonar).
+ *  2. El retorno pulmonar del VI es el gasto que debe mover el VD: se ajusta la presión venosa sistémica
+ *     (llenado de la AD) hasta que el volumen de eyección del VD lo iguala.
+ *  3. Si el VD no puede (presión de llenado máxima), baja el llenado del VI y se repite hasta que ambos
+ *     gastos coinciden (interdependencia ventricular en serie, p. ej. en el TEP agudo).
+ */
+export function solveCase(id, sl = {}) {
+  let pL = buildParams(id, sl), dL = simulate(pL), dR = null, pR = null, limited = false;
+  for (let it = 0; it < 12; it++) {
+    const target = strokeOf(dL, 'qpv');
+    pR = buildRightParams(pL, id, sl);
+    dR = simulate(pR, { coarse: true, target, maxPpv: pR.psvMax, y0: dR ? dR.yEnd : null, ppv0: dR ? dR.ppvSolved : null });
+    limited = dR.limited;
+    const miss = target - dR.beatSv;
+    if (!limited || miss < 0.8) break;
+    pL = { ...pL, Ppv: Math.max(2, pL.Ppv - Math.min(5, miss / 4)) };
+    dL = simulate(pL, { y0: dL.yEnd });
+  }
+  // fonocardiograma: ambos lados comparten la misma señal (S1 = M1 + T1, S2 = A2 + P2, soplos de los dos lados)
+  const pcg = new Float64Array(dL.n + 1);
+  for (let i = 0; i <= dL.n; i++) pcg[i] = dL.pcg[i] + dR.pcg[i];
+  dL.pcg = pcg; dR.pcg = pcg; dR.ecg = dL.ecg;
+  const aL = analyze(dL), aR = analyze(dR);
+  return { id, pL, pR, dL, dR, aL, aR, limited, ppvEff: pL.Ppv, svTarget: strokeOf(dL, 'qpv') };
+}
