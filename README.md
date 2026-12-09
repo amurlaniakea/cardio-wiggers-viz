@@ -134,7 +134,7 @@ fuente a los usuarios.
 
 - **Autor**: Pedro Sordo Martínez
 - **e-mail**: amurlaniakea@gmail.com
-- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
+- **DEV Blog**: [MagoPredator Blog](https://dev.to/magopredator)
 
 ---
 
