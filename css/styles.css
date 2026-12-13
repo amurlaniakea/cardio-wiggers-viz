@@ -9,6 +9,7 @@
   --band4: rgba(106,63,159,.11); --band5: rgba(35,134,90,.14); --band6: rgba(35,134,90,.06);
   --myo: #c27b6c; --myo-dark: #8c4d46; --myo-light: #dca392; --blood: #b8312f; --blood-dark: #7a1d20; --blood-light: #d9544a;
   --vessel: #e4bba4; --vessel-dark: #9a6957; --valve: #f4e8cc; --jet: #ffb02e;
+  --c-pa: #0b8a8a; --c-rv: #4b4fd0; --c-ra: #9a6a1d; --blood-v: #3d5aa8; --blood-v-dark: #243a7c; --blood-v-light: #6784c9;
   --shadow: 0 1px 2px rgba(20,25,40,.06), 0 6px 18px rgba(20,25,40,.06);
 }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -20,6 +21,7 @@
   --band4: rgba(193,155,255,.12); --band5: rgba(79,212,154,.14); --band6: rgba(79,212,154,.06);
   --myo: #a8665c; --myo-dark: #6f3a37; --myo-light: #c68a7c; --blood: #b1302f; --blood-dark: #6a1a1f; --blood-light: #d6554b;
   --vessel: #c79c88; --vessel-dark: #7d5446; --valve: #f0e4c8; --jet: #ffc04a;
+  --c-pa: #3fd0cf; --c-rv: #8f94ff; --c-ra: #e0a64d; --blood-v: #3a56a4; --blood-v-dark: #1f3070; --blood-v-light: #5f7ccc;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme: dark) {
@@ -30,6 +32,7 @@
     --band4: rgba(193,155,255,.12); --band5: rgba(79,212,154,.14); --band6: rgba(79,212,154,.06);
     --myo: #a8665c; --myo-dark: #6f3a37; --myo-light: #c68a7c; --blood: #b1302f; --blood-dark: #6a1a1f; --blood-light: #d6554b;
     --vessel: #c79c88; --vessel-dark: #7d5446; --valve: #f0e4c8; --jet: #ffc04a;
+    --c-pa: #3fd0cf; --c-rv: #8f94ff; --c-ra: #e0a64d; --blood-v: #3a56a4; --blood-v-dark: #1f3070; --blood-v-light: #5f7ccc;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
   }
 }
@@ -71,6 +74,10 @@ select, .btn { font: inherit; color: var(--ink); background: var(--panel); borde
 select { font-size: .95rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 .btn { cursor: pointer; font-weight: 600; font-size: .88rem; }
 .btn:hover { border-color: var(--accent); } .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 7.5rem; }
+.bar-left { display: grid; gap: .6rem; min-width: 0; }
+.field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.bar-left .seg { justify-self: start; }
+.couple-note { margin: .5rem 0 0; padding: .45rem .7rem; font-size: .8rem; border-left: 4px solid var(--c-qa); background: color-mix(in srgb, var(--c-qa) 10%, transparent); border-radius: 6px; }
 .case-desc { margin: 0; color: var(--ink); font-size: .92rem; }
 .ctrls { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: .5rem; }
 .ctrls summary { cursor: pointer; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }

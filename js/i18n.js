@@ -6,7 +6,7 @@ export const LANGS = ['es', 'en', 'fr'];
 export const I18N = {
   es: {
     ui: {
-      title: 'Cardio-Wiggers-Viz', subtitle: 'Ciclo cardíaco del corazón izquierdo · diagrama de Wiggers',
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Ciclo cardíaco · corazón izquierdo y derecho · diagrama de Wiggers',
       lema1: 'Tecnósfera al servicio de la Biósfera.', lema2: 'La Paz Es El Camino.',
       caseLabel: 'Caso', controls: 'Condiciones hemodinámicas', hr: 'Frecuencia cardíaca', preload: 'Precarga (presión venosa pulmonar)',
       afterload: 'Poscarga (resistencia periférica)', contractility: 'Contractilidad (Emax)', reset: 'Restablecer caso',
@@ -18,6 +18,10 @@ export const I18N = {
       disclaimer: 'Modelo didáctico simplificado (parámetros concentrados) con valores de adulto en reposo. Herramienta educativa: no sirve para diagnosticar ni para tomar decisiones clínicas.',
       license: 'Software libre AGPL-3.0-or-later', code: 'Código', cite: 'Cómo citar', refs: 'Fundamento del modelo',
       refsText: 'VI y AI con elastancia variable en el tiempo (Suga y Sagawa, 1973-74) y relación P-V pasiva exponencial; árbol arterial como Windkessel de 3 elementos (Westerhof y cols.); válvulas por gradiente de presión.',
+      tricuspid: 'Tricúspide', pulmonic: 'Pulmonar',
+      view: 'Vista', viewLeft: 'Corazón izquierdo', viewRight: 'Corazón derecho', heartR: 'Corazón derecho',
+      pvr: 'Resistencia vascular pulmonar', rvcontractility: 'Contractilidad del VD (Emax)',
+      coupleNote: 'Precarga efectiva del VI: {x} mmHg — el VD no consigue enviar todo el retorno venoso y limita el llenado izquierdo (interdependencia ventricular).',
       skip: 'Saltar al contenido'
     },
     idx: { hr: 'Frecuencia', sv: 'Volumen sistólico', co: 'Gasto cardíaco', edv: 'Volumen telediastólico', esv: 'Volumen telesistólico', ef: 'Fracción de eyección', bp: 'Presión aórtica (PAS/PAD)', map: 'Presión arterial media', pp: 'Presión de pulso', lvedp: 'Presión telediastólica VI', lvmax: 'Presión sistólica máx. VI', dpdt: 'dP/dt máx. del VI', grad: 'Gradiente pico VI–Ao', la: 'Presión media AI', av: 'Ondas a / v de la AI', mr: 'Fracción regurgitante mitral', ar: 'Fracción regurgitante aórtica', sw: 'Trabajo sistólico', none: '—' },
@@ -29,7 +33,14 @@ export const I18N = {
       evLegend: ['CM: cierre mitral (S1)', 'AA: apertura aórtica', 'CA: cierre aórtico (S2)', 'AM: apertura mitral'],
       murmur_sys: 'soplo sistólico de eyección', murmur_holo: 'soplo holosistólico', murmur_dia: 'soplo diastólico'
     },
-    pv: { pvX: 'Volumen del VI (mL)', pvY: 'Presión del VI (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VS', ef: 'FE', sw: 'TS', fill: 'Llenado', ivc: 'Contracción isovolumétrica', ej: 'Eyección', ivr: 'Relajación isovolumétrica' },
+    pv: { pvX: 'Volumen del VI (mL)', pvY: 'Presión del VI (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VS', ef: 'FE', sw: 'TS', fill: 'Llenado', ivc: 'Contracción isovolumétrica', ej: 'Eyección', ivr: 'Relajación isovolumétrica', lvName: 'VI', rvName: 'VD' },
+    lblR: { lv: 'VD', la: 'AD', ao: 'Arteria pulmonar', pv: 'Venas cavas', mitral: 'Válvula tricúspide', aortic: 'Válvula pulmonar', sys: '→ Pulmones' },
+    wigR: {
+      pPress: 'Presiones (mmHg)', pVol: 'Volumen del VD (mL)', ao: 'A. pulmonar', lv: 'VD', la: 'AD', qAo: 'Pulmonar', qMi: 'Tricúspide', notch: 'Incisura pulmonar',
+      evMVC: 'CT', evAVO: 'OP', evAVC: 'CP', evMVO: 'AT',
+      evLegend: ['CT: cierre tricuspídeo (T1)', 'OP: apertura pulmonar', 'CP: cierre pulmonar (P2)', 'AT: apertura tricuspídea']
+    },
+    idxR: { sv: 'Volumen sistólico del VD', edv: 'VTD del VD', esv: 'VTS del VD', ef: 'FE del VD', pap: 'Presión pulmonar (PAPs/PAPd)', pam: 'Presión arterial pulmonar media', rvmax: 'Presión sistólica máx. VD', rvedp: 'Presión telediastólica VD', ra: 'Presión media AD', av: 'Ondas a / v de la AD', grad: 'Gradiente pico VD–A. pulmonar', tr: 'Fracción regurgitante tricuspídea', pvr: 'Resistencia vascular pulmonar', dpdt: 'dP/dt máx. del VD', sw: 'Trabajo sistólico del VD' },
     phases: [
       { n: 'Sístole auricular', d: 'La aurícula se contrae tras la onda P y completa el llenado ventricular (≈20 % en reposo); origina la onda a. Mitral abierta, aórtica cerrada. Un VI rígido genera un cuarto ruido (S4).' },
       { n: 'Contracción isovolumétrica', d: 'Tras el QRS el VI se contrae con ambas válvulas cerradas: la presión sube bruscamente (dP/dt máx.) sin cambiar el volumen. La mitral se cierra (S1) y la fase termina cuando P_VI supera la presión aórtica.' },
@@ -56,7 +67,7 @@ export const I18N = {
   },
   en: {
     ui: {
-      title: 'Cardio-Wiggers-Viz', subtitle: 'Cardiac cycle of the left heart · Wiggers diagram',
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Cardiac cycle · left and right heart · Wiggers diagram',
       lema1: 'Technosphere at the service of the Biosphere.', lema2: 'Peace Is the Way.',
       caseLabel: 'Case', controls: 'Hemodynamic conditions', hr: 'Heart rate', preload: 'Preload (pulmonary venous pressure)',
       afterload: 'Afterload (peripheral resistance)', contractility: 'Contractility (Emax)', reset: 'Reset case',
@@ -68,6 +79,10 @@ export const I18N = {
       disclaimer: 'Simplified teaching model (lumped parameters) with resting adult values. Educational tool: not for diagnosis or clinical decisions.',
       license: 'Free software AGPL-3.0-or-later', code: 'Source code', cite: 'How to cite', refs: 'Model background',
       refsText: 'LV and LA as time-varying elastances (Suga & Sagawa, 1973-74) with an exponential passive P-V relation; arterial tree as a 3-element Windkessel (Westerhof et al.); valves driven by pressure gradients.',
+      tricuspid: 'Tricuspid', pulmonic: 'Pulmonary',
+      view: 'View', viewLeft: 'Left heart', viewRight: 'Right heart', heartR: 'Right heart',
+      pvr: 'Pulmonary vascular resistance', rvcontractility: 'RV contractility (Emax)',
+      coupleNote: 'Effective LV preload: {x} mmHg — the RV cannot deliver the whole venous return, so left filling falls (ventricular interdependence).',
       skip: 'Skip to content'
     },
     idx: { hr: 'Heart rate', sv: 'Stroke volume', co: 'Cardiac output', edv: 'End-diastolic volume', esv: 'End-systolic volume', ef: 'Ejection fraction', bp: 'Aortic pressure (SBP/DBP)', map: 'Mean arterial pressure', pp: 'Pulse pressure', lvedp: 'LV end-diastolic pressure', lvmax: 'LV peak systolic pressure', dpdt: 'LV max dP/dt', grad: 'Peak LV–Ao gradient', la: 'Mean LA pressure', av: 'LA a / v waves', mr: 'Mitral regurgitant fraction', ar: 'Aortic regurgitant fraction', sw: 'Stroke work', none: '—' },
@@ -79,7 +94,14 @@ export const I18N = {
       evLegend: ['MVC: mitral valve closure (S1)', 'AVO: aortic valve opening', 'AVC: aortic valve closure (S2)', 'MVO: mitral valve opening'],
       murmur_sys: 'systolic ejection murmur', murmur_holo: 'holosystolic murmur', murmur_dia: 'diastolic murmur'
     },
-    pv: { pvX: 'LV volume (mL)', pvY: 'LV pressure (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'SV', ef: 'EF', sw: 'SW', fill: 'Filling', ivc: 'Isovolumetric contraction', ej: 'Ejection', ivr: 'Isovolumetric relaxation' },
+    pv: { pvX: 'LV volume (mL)', pvY: 'LV pressure (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'SV', ef: 'EF', sw: 'SW', fill: 'Filling', ivc: 'Isovolumetric contraction', ej: 'Ejection', ivr: 'Isovolumetric relaxation', lvName: 'LV', rvName: 'RV' },
+    lblR: { lv: 'RV', la: 'RA', ao: 'Pulmonary artery', pv: 'Venae cavae', mitral: 'Tricuspid valve', aortic: 'Pulmonary valve', sys: '→ Lungs' },
+    wigR: {
+      pPress: 'Pressures (mmHg)', pVol: 'RV volume (mL)', ao: 'Pulm. artery', lv: 'RV', la: 'RA', qAo: 'Pulmonary', qMi: 'Tricuspid', notch: 'Pulmonic notch',
+      evMVC: 'TVC', evAVO: 'PVO', evAVC: 'PVC', evMVO: 'TVO',
+      evLegend: ['TVC: tricuspid valve closure (T1)', 'PVO: pulmonary valve opening', 'PVC: pulmonary valve closure (P2)', 'TVO: tricuspid valve opening']
+    },
+    idxR: { sv: 'RV stroke volume', edv: 'RV end-diastolic volume', esv: 'RV end-systolic volume', ef: 'RV ejection fraction', pap: 'Pulmonary pressure (PASP/PADP)', pam: 'Mean pulmonary artery pressure', rvmax: 'RV peak systolic pressure', rvedp: 'RV end-diastolic pressure', ra: 'Mean RA pressure', av: 'RA a / v waves', grad: 'Peak RV–PA gradient', tr: 'Tricuspid regurgitant fraction', pvr: 'Pulmonary vascular resistance', dpdt: 'RV max dP/dt', sw: 'RV stroke work' },
     phases: [
       { n: 'Atrial systole', d: 'The atrium contracts after the P wave and tops up ventricular filling (≈20 % at rest), producing the a wave. Mitral open, aortic closed. A stiff LV produces a fourth heart sound (S4).' },
       { n: 'Isovolumetric contraction', d: 'After the QRS the LV contracts with both valves closed: pressure rises steeply (max dP/dt) without volume change. The mitral valve closes (S1); the phase ends when LV pressure exceeds aortic pressure.' },
@@ -106,7 +128,7 @@ export const I18N = {
   },
   fr: {
     ui: {
-      title: 'Cardio-Wiggers-Viz', subtitle: 'Cycle cardiaque du cœur gauche · diagramme de Wiggers',
+      title: 'Cardio-Wiggers-Viz', subtitle: 'Cycle cardiaque · cœur gauche et droit · diagramme de Wiggers',
       lema1: 'La technosphère au service de la biosphère.', lema2: 'La Paix est le Chemin.',
       caseLabel: 'Cas', controls: 'Conditions hémodynamiques', hr: 'Fréquence cardiaque', preload: 'Précharge (pression veineuse pulmonaire)',
       afterload: 'Postcharge (résistance périphérique)', contractility: 'Contractilité (Emax)', reset: 'Réinitialiser le cas',
@@ -118,6 +140,10 @@ export const I18N = {
       disclaimer: 'Modèle pédagogique simplifié (paramètres localisés) avec des valeurs d’adulte au repos. Outil éducatif : ne sert ni au diagnostic ni aux décisions cliniques.',
       license: 'Logiciel libre AGPL-3.0-or-later', code: 'Code source', cite: 'Comment citer', refs: 'Fondements du modèle',
       refsText: 'VG et OG en élastance variable dans le temps (Suga et Sagawa, 1973-74) avec relation P-V passive exponentielle ; arbre artériel en Windkessel à 3 éléments (Westerhof et al.) ; valves pilotées par le gradient de pression.',
+      tricuspid: 'Tricuspide', pulmonic: 'Pulmonaire',
+      view: 'Vue', viewLeft: 'Cœur gauche', viewRight: 'Cœur droit', heartR: 'Cœur droit',
+      pvr: 'Résistance vasculaire pulmonaire', rvcontractility: 'Contractilité du VD (Emax)',
+      coupleNote: 'Précharge effective du VG : {x} mmHg — le VD ne peut pas débiter tout le retour veineux, le remplissage gauche diminue (interdépendance ventriculaire).',
       skip: 'Aller au contenu'
     },
     idx: { hr: 'Fréquence', sv: 'Volume d’éjection', co: 'Débit cardiaque', edv: 'Volume télédiastolique', esv: 'Volume télésystolique', ef: 'Fraction d’éjection', bp: 'Pression aortique (PAS/PAD)', map: 'Pression artérielle moyenne', pp: 'Pression pulsée', lvedp: 'Pression télédiastolique VG', lvmax: 'Pression systolique max. VG', dpdt: 'dP/dt max. du VG', grad: 'Gradient pic VG–Ao', la: 'Pression moyenne OG', av: 'Ondes a / v de l’OG', mr: 'Fraction régurgitante mitrale', ar: 'Fraction régurgitante aortique', sw: 'Travail systolique', none: '—' },
@@ -129,7 +155,14 @@ export const I18N = {
       evLegend: ['FM : fermeture mitrale (B1)', 'OA : ouverture aortique', 'FA : fermeture aortique (B2)', 'OM : ouverture mitrale'],
       murmur_sys: 'souffle systolique d’éjection', murmur_holo: 'souffle holosystolique', murmur_dia: 'souffle diastolique'
     },
-    pv: { pvX: 'Volume du VG (mL)', pvY: 'Pression du VG (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VE', ef: 'FE', sw: 'TS', fill: 'Remplissage', ivc: 'Contraction isovolumétrique', ej: 'Éjection', ivr: 'Relaxation isovolumétrique' },
+    pv: { pvX: 'Volume du VG (mL)', pvY: 'Pression du VG (mmHg)', espvr: 'ESPVR', edpvr: 'EDPVR', sv: 'VE', ef: 'FE', sw: 'TS', fill: 'Remplissage', ivc: 'Contraction isovolumétrique', ej: 'Éjection', ivr: 'Relaxation isovolumétrique', lvName: 'VG', rvName: 'VD' },
+    lblR: { lv: 'VD', la: 'OD', ao: 'Artère pulmonaire', pv: 'Veines caves', mitral: 'Valve tricuspide', aortic: 'Valve pulmonaire', sys: '→ Poumons' },
+    wigR: {
+      pPress: 'Pressions (mmHg)', pVol: 'Volume du VD (mL)', ao: 'Art. pulmonaire', lv: 'VD', la: 'OD', qAo: 'Pulmonaire', qMi: 'Tricuspide', notch: 'Incisure pulmonaire',
+      evMVC: 'FT', evAVO: 'OP', evAVC: 'FP', evMVO: 'OT',
+      evLegend: ['FT : fermeture tricuspide (T1)', 'OP : ouverture pulmonaire', 'FP : fermeture pulmonaire (P2)', 'OT : ouverture tricuspide']
+    },
+    idxR: { sv: 'Volume d’éjection du VD', edv: 'VTD du VD', esv: 'VTS du VD', ef: 'FE du VD', pap: 'Pression pulmonaire (PAPs/PAPd)', pam: 'Pression artérielle pulmonaire moyenne', rvmax: 'Pression systolique max. VD', rvedp: 'Pression télédiastolique VD', ra: 'Pression moyenne OD', av: 'Ondes a / v de l’OD', grad: 'Gradient pic VD–AP', tr: 'Fraction régurgitante tricuspide', pvr: 'Résistance vasculaire pulmonaire', dpdt: 'dP/dt max. du VD', sw: 'Travail systolique du VD' },
     phases: [
       { n: 'Systole auriculaire', d: 'L’oreillette se contracte après l’onde P et complète le remplissage ventriculaire (≈ 20 % au repos) ; elle produit l’onde a. Mitrale ouverte, aortique fermée. Un VG rigide génère un quatrième bruit (B4).' },
       { n: 'Contraction isovolumétrique', d: 'Après le QRS, le VG se contracte valves fermées : la pression monte brutalement (dP/dt max.) sans changement de volume. La mitrale se ferme (B1) et la phase s’achève quand P_VG dépasse la pression aortique.' },

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cardio-Wiggers-Viz · Ciclo cardíaco y diagrama de Wiggers</title>
+  <title>Cardio-Wiggers-Viz · Ciclo cardíaco, corazón izquierdo y derecho</title>
   <meta name="description" content="Simulador educativo del ciclo cardíaco del corazón izquierdo: diagrama de Wiggers, bucle presión-volumen y casos clínicos (ES/EN/FR). Sin dependencias.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%AB%80%3C/text%3E%3C/svg%3E">
@@ -32,8 +32,15 @@
 
 <main id="main" class="layout">
   <section class="bar card" aria-labelledby="lbl-case">
-    <label class="field"><span id="lbl-case" data-i18n="ui.caseLabel">Caso</span>
-      <select id="case-select"></select></label>
+    <div class="bar-left">
+      <label class="field"><span id="lbl-case" data-i18n="ui.caseLabel">Caso</span>
+        <select id="case-select"></select></label>
+      <div class="field"><span data-i18n="ui.view">Vista</span>
+        <div class="seg" id="view-seg" role="group" aria-label="Vista">
+          <button class="view-btn" type="button" data-side="left" aria-pressed="true" data-i18n="ui.viewLeft">Corazón izquierdo</button>
+          <button class="view-btn" type="button" data-side="right" aria-pressed="false" data-i18n="ui.viewRight">Corazón derecho</button>
+        </div></div>
+    </div>
     <p id="case-desc" class="case-desc"></p>
     <details class="ctrls" open>
       <summary data-i18n="ui.controls">Condiciones hemodinámicas</summary>
@@ -42,6 +49,8 @@
         <label class="slider"><span data-i18n="ui.preload">Precarga</span><output id="o-preload"></output><input id="s-preload" type="range"></label>
         <label class="slider"><span data-i18n="ui.afterload">Poscarga</span><output id="o-afterload"></output><input id="s-afterload" type="range"></label>
         <label class="slider"><span data-i18n="ui.contractility">Contractilidad</span><output id="o-contractility"></output><input id="s-contractility" type="range"></label>
+        <label class="slider"><span data-i18n="ui.pvr">Resistencia vascular pulmonar</span><output id="o-pvr"></output><input id="s-pvr" type="range"></label>
+        <label class="slider"><span data-i18n="ui.rvcontractility">Contractilidad del VD</span><output id="o-rvcontractility"></output><input id="s-rvcontractility" type="range"></label>
         <button id="btn-reset" type="button" class="btn" data-i18n="ui.reset">Restablecer caso</button>
       </div>
     </details>
@@ -50,6 +59,7 @@
   <section class="card heart-card" aria-labelledby="h-heart">
     <h2 id="h-heart" data-i18n="ui.heart">Corazón izquierdo</h2>
     <canvas id="heart" role="img" aria-label="Corte longitudinal esquemático del corazón izquierdo"></canvas>
+    <p id="couple-note" class="couple-note" role="status" hidden></p>
     <div class="valves" aria-live="off">
       <span class="pill" id="pill-mitral"></span><span class="pill" id="pill-aortic"></span>
     </div>

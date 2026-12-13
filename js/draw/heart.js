@@ -13,17 +13,23 @@ const TH = 3 * Math.PI / 180;                        // inclinación del eje lar
 const A = { x: -Math.sin(TH), y: Math.cos(TH) };      // eje base→ápex
 const N = { x: Math.cos(TH), y: Math.sin(TH) };       // eje septo-pared libre (hacia la derecha)
 const BC = { x: 198, y: 262 };                        // centro del plano valvular
-const G = { W0c: 70, L0c: 185, wall: 26, Vref: 120, Vwall: 140 };
+const G = { W0c: 70, L0c: 185 };
+// Configuración por lado: volumen de referencia de la cavidad, volumen de miocardio, grosor de pared,
+// distensión de la arteria (presión de referencia, escala, ganancia) y calibre de la arteria.
+const CFG = {
+  left: { Vref: 120, Vwall: 140, wall: 26, dist: [85, 50, 0.12], r0: 25 },
+  right: { Vref: 135, Vwall: 55, wall: 14, dist: [15, 30, 0.16], r0: 28 }
+};
 
 const BEND = 40;                                     // curvatura del eje largo (el ápex se desplaza a la izquierda)
 const P = (u, v) => { const b = BEND * Math.pow(Math.max(u, 0) / G.L0c, 2); return { x: BC.x + A.x * u + N.x * v - b, y: BC.y + A.y * u + N.y * v }; };
 const mix = (p, q, t) => ({ x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t) });
 
-function lvDims(V) {
-  const x = Math.max(0.25, V / G.Vref), xo = (V + G.Vwall) / (G.Vref + G.Vwall);
+function lvDims(V, c, f = 1) {
+  const x = Math.max(0.25, V / c.Vref), vw = c.Vwall * f, xo = (V + vw) / (c.Vref + vw), wl = c.wall * Math.sqrt(f);
   return {
     Wc: G.W0c * Math.pow(x, 0.3), Lc: G.L0c * Math.pow(x, 0.4),
-    Wo: (G.W0c + G.wall) * Math.pow(xo, 0.3), Lo: (G.L0c + G.wall * 1.1) * Math.pow(xo, 0.4)
+    Wo: (G.W0c + wl) * Math.pow(xo, 0.3), Lo: (G.L0c + wl * 1.1) * Math.pow(xo, 0.4)
   };
 }
 const halfW = (W, u) => W * Math.pow(1 - Math.pow(u, 1.85), 0.6);
@@ -108,6 +114,9 @@ export function drawHeart(ctx, w, h, s, th, o) {
   ctx.translate((w - VB.w * sc) / 2, (h - VB.h * sc) / 2); ctx.scale(sc, sc);
   ctx.beginPath(); ctx.rect(-4, -4, VB.w + 8, VB.h + 8); ctx.clip();
   const L = o.L, les = o.lesion || {};
+  const side = o.side === 'right' ? 'right' : 'left', c = CFG[side];
+  const bl = side === 'right' ? { b: th['blood-v'], d: th['blood-v-dark'], l: th['blood-v-light'] }
+                              : { b: th.blood, d: th['blood-dark'], l: th['blood-light'] };
 
   // ── estado visual de las válvulas (suavizado para que no «salten») ──
   let tm = s.qmf > 0.5 ? clamp(0.3 + 0.7 * Math.sqrt(s.qmf / 450), 0, 1) : 0;
@@ -118,9 +127,9 @@ export function drawHeart(ctx, w, h, s, th, o) {
   const om = smooth01(vis.mo), oa = smooth01(vis.ao);
 
   // ── geometría ──
-  const d = lvDims(s.vlv);
+  const d = lvDims(s.vlv, c, o.hyper || 1);
   const g = { Wc: d.Wc, Lc: d.Lc, vm: -0.41 * d.Wc, va: 0.6 * d.Wc };
-  const dist = clamp(1 + 0.12 * (s.pao - 85) / 50, 0.9, 1.14);
+  const dist = clamp(1 + c.dist[2] * (s.pao - c.dist[0]) / c.dist[1], 0.88, 1.2);
   const cl = aortaCenterline(g); g.cl = cl;
   const sa = clamp(Math.pow(s.vla / 55, 0.42), 0.8, 1.25);
 
@@ -131,7 +140,7 @@ export function drawHeart(ctx, w, h, s, th, o) {
     ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); for (let i = 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
     ctx.strokeStyle = th['vessel-dark']; ctx.lineWidth = 27; ctx.stroke();
     ctx.strokeStyle = th.vessel; ctx.lineWidth = 24; ctx.stroke();
-    ctx.strokeStyle = th.blood; ctx.lineWidth = 16; ctx.stroke();
+    ctx.strokeStyle = bl.b; ctx.lineWidth = 16; ctx.stroke();
   }
 
   // ── aorta (distensible) ──
@@ -140,13 +149,13 @@ export function drawHeart(ctx, w, h, s, th, o) {
     const a0 = cl[Math.max(0, i - 1)], a1 = cl[Math.min(n - 1, i + 1)];
     let tx = a1.x - a0.x, ty = a1.y - a0.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
     const f = i / (n - 1), bulge = 1 + 0.36 * Math.exp(-Math.pow((f - 0.075) / 0.042, 2)) - 0.1 * Math.exp(-Math.pow((f - 0.15) / 0.035, 2));
-    const r = 25 * dist * bulge, nx = -ty, ny = tx;
+    const r = c.r0 * dist * bulge, nx = -ty, ny = tx;
     left.push({ x: cl[i].x + nx * r, y: cl[i].y + ny * r }); right.push({ x: cl[i].x - nx * r, y: cl[i].y - ny * r });
     oleft.push({ x: cl[i].x + nx * (r + 6), y: cl[i].y + ny * (r + 6) }); oright.push({ x: cl[i].x - nx * (r + 6), y: cl[i].y - ny * (r + 6) });
   }
   const poly = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0].x, a[0].y); for (const p of a) ctx.lineTo(p.x, p.y); for (let i = b.length - 1; i >= 0; i--) ctx.lineTo(b[i].x, b[i].y); ctx.closePath(); };
   poly(oleft, oright); ctx.fillStyle = th.vessel; ctx.fill(); ctx.strokeStyle = th['vessel-dark']; ctx.lineWidth = 1.6; ctx.stroke();
-  poly(left, right); ctx.fillStyle = th.blood; ctx.fill();
+  poly(left, right); ctx.fillStyle = bl.b; ctx.fill();
   ctx.beginPath(); for (let i = 4; i < n - 4; i++) { const p = left[i]; i === 4 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); }
   ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 3; ctx.stroke();
 
@@ -164,7 +173,7 @@ export function drawHeart(ctx, w, h, s, th, o) {
   laPath(); ctx.lineJoin = 'round'; ctx.strokeStyle = th['vessel-dark']; ctx.lineWidth = 15; ctx.stroke();
   ctx.strokeStyle = th.vessel; ctx.lineWidth = 12; ctx.stroke();
   const lg = ctx.createRadialGradient(C.x - 14, C.y - 30, 6, C.x, C.y, 80 * sa);
-  lg.addColorStop(0, th['blood-light']); lg.addColorStop(1, th.blood);
+  lg.addColorStop(0, bl.l); lg.addColorStop(1, bl.b);
   laPath(); ctx.fillStyle = lg; ctx.fill();
 
   // ── ventrículo izquierdo: miocardio (volumen constante) y cavidad ──
@@ -185,10 +194,10 @@ export function drawHeart(ctx, w, h, s, th, o) {
   ctx.beginPath(); trace(ctx, outer); ctx.strokeStyle = th['myo-dark']; ctx.lineWidth = 1.8; ctx.stroke();
 
   const bg = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(d.Lc, 0).x, P(d.Lc, 0).y);
-  bg.addColorStop(0, th['blood-light']); bg.addColorStop(0.45, th.blood); bg.addColorStop(1, th['blood-dark']);
+  bg.addColorStop(0, bl.l); bg.addColorStop(0.45, bl.b); bg.addColorStop(1, bl.d);
   ctx.beginPath(); trace(ctx, cav); ctx.fillStyle = bg; ctx.fill();
   ctx.beginPath(); ctx.moveTo(cav[0].x, cav[0].y); for (let i = 1; i < cav.length; i++) ctx.lineTo(cav[i].x, cav[i].y);   // endocardio (sin el plano valvular)
-  ctx.strokeStyle = th['blood-dark']; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = bl.d; ctx.lineWidth = 2; ctx.stroke();
 
   // músculos papilares y cuerdas tendinosas
   const hw = (u) => halfW(d.Wc, u);

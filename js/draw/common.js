@@ -18,7 +18,7 @@ const TOKENS = [
   'bg', 'panel', 'ink', 'muted', 'line', 'grid', 'accent',
   'c-ao', 'c-lv', 'c-la', 'c-vol', 'c-qa', 'c-qm', 'c-ecg', 'c-pcg',
   'band0', 'band1', 'band2', 'band3', 'band4', 'band5', 'band6',
-  'myo', 'myo-dark', 'myo-light', 'blood', 'blood-dark', 'blood-light', 'vessel', 'vessel-dark', 'valve', 'jet', 'halo'
+  'c-pa', 'c-rv', 'c-ra', 'myo', 'myo-dark', 'myo-light', 'blood', 'blood-dark', 'blood-light', 'blood-v', 'blood-v-dark', 'blood-v-light', 'vessel', 'vessel-dark', 'valve', 'jet', 'halo'
 ];
 /** Lee los tokens de color del tema vigente (variables CSS). */
 export function readTheme() {

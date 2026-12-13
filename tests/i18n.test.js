@@ -12,7 +12,7 @@ describe('Internacionalización ES/EN/FR', () => {
   it('los tres idiomas tienen exactamente las mismas claves', () => {
     assert.deepEqual(LANGS, ['es', 'en', 'fr']);
     for (const l of ['en', 'fr']) {
-      for (const sec of ['ui', 'idx', 'lbl', 'wig', 'pv']) assert.equal(keys(I18N[l][sec]), keys(I18N.es[sec]), `${l}.${sec}`);
+      for (const sec of ['ui', 'idx', 'lbl', 'wig', 'pv', 'lblR', 'wigR', 'idxR']) assert.equal(keys(I18N[l][sec]), keys(I18N.es[sec]), `${l}.${sec}`);
       assert.equal(I18N[l].phases.length, 7);
       assert.equal(keys(I18N[l].cases), keys(I18N.es.cases));
     }

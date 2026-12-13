@@ -23,7 +23,7 @@ export function layoutWiggers(w, h, d) {
   const panels = []; let y = TOP;
   for (let i = 0; i < 5; i++) { const hh = usable * FR[i]; panels.push({ y0: y, y1: y + hh, h: hh }); y += hh + GAP; }
   const [pmin, pmax] = [Math.min(range(d.plv)[0], range(d.pla)[0], range(d.pao)[0], 0), Math.max(range(d.plv)[1], range(d.pao)[1], range(d.pla)[1])];
-  const pTop = roundUp(pmax + 6, 20), pStep = pTop > 160 ? 40 : 20;
+  const unit = pmax + 6 <= 60 ? 10 : 20, pTop = roundUp(pmax + 6, unit), pStep = pTop > 160 ? 40 : pTop > 60 ? 20 : 10;
   const [vlo, vhi] = range(d.vlv), vStep = vhi - vlo > 120 ? 40 : 20;
   const vMin = Math.max(0, roundDn(vlo - 8, vStep)), vMax = roundUp(vhi + 8, vStep);
   const [q0, q1] = [Math.min(range(d.qa)[0], range(d.qm)[0], 0), Math.max(range(d.qa)[1], range(d.qm)[1])];
@@ -43,8 +43,12 @@ function line(ctx, lay, arr, d, k, i, color, lw = 2) {
 }
 
 /** Capa estática: fondo, bandas de fase, rejilla, curvas, eventos y anotaciones. */
+const sideColors = (th, side) => side === 'right'
+  ? { ao: th['c-pa'], lv: th['c-rv'], la: th['c-ra'], qa: th['c-pa'] }
+  : { ao: th['c-ao'], lv: th['c-lv'], la: th['c-la'], qa: th['c-qa'] };
+
 export function drawWigStatic(ctx, lay, d, an, th, o) {
-  const { w, h, x0, x1, panels, tx, sc } = lay, L = o.L, p = d.p;
+  const { w, h, x0, x1, panels, tx, sc } = lay, L = o.L, p = d.p, C = sideColors(th, o.side);
   ctx.clearRect(0, 0, w, h);
   const yTop = panels[0].y0, yBot = panels[4].y1;
   // bandas de fase
@@ -104,12 +108,12 @@ export function drawWigStatic(ctx, lay, d, an, th, o) {
   });
 
   // curvas
-  line(ctx, lay, d.pla, d, 'p', 0, th['c-la'], 2);
-  line(ctx, lay, d.pao, d, 'p', 0, th['c-ao'], 2.3);
-  line(ctx, lay, d.plv, d, 'p', 0, th['c-lv'], 2.6);
+  line(ctx, lay, d.pla, d, 'p', 0, C.la, 2);
+  line(ctx, lay, d.pao, d, 'p', 0, C.ao, 2.3);
+  line(ctx, lay, d.plv, d, 'p', 0, C.lv, 2.6);
   line(ctx, lay, d.vlv, d, 'v', 1, th['c-vol'], 2.4);
   line(ctx, lay, d.qm, d, 'q', 2, th['c-qm'], 2);
-  line(ctx, lay, d.qa, d, 'q', 2, th['c-qa'], 2);
+  line(ctx, lay, d.qa, d, 'q', 2, C.qa, 2);
   line(ctx, lay, d.ecg, d, 'e', 3, th['c-ecg'], 1.8);
   line(ctx, lay, d.pcg, d, 'c', 4, th['c-pcg'], 1.4);
 
@@ -124,19 +128,19 @@ export function drawWigStatic(ctx, lay, d, an, th, o) {
       x -= 8; ctx.fillStyle = col; ctx.fillRect(x - 14, y - 1.5, 14, 3); x -= 22;
     }
   };
-  legend([[L.ao, th['c-ao']], [L.lv, th['c-lv']], [L.la, th['c-la']]], 0);
-  legend([[L.qAo, th['c-qa']], [L.qMi, th['c-qm']]], 2);
+  legend([[L.ao, C.ao], [L.lv, C.lv], [L.la, C.la]], 0);
+  legend([[L.qAo, C.qa], [L.qMi, th['c-qm']]], 2);
 
   // anotaciones
   const ann = (txt, t, k, i, v, dx = 0, dy = -12, col = th.ink, align = 'center') =>
     haloText(ctx, txt, tx(t) + dx, yOf(lay, k, i, v) + dy, col, th.halo, 11, 800, align);
   const dot = (t, k, i, v, col) => { ctx.beginPath(); ctx.arc(tx(t), yOf(lay, k, i, v), 3.2, 0, 6.3); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = th.panel; ctx.lineWidth = 1.2; ctx.stroke(); };
   const at = (arr, t) => arr[clamp(Math.round(t / d.dt), 0, d.n)];
-  if (p.atrial && an.idx.aWave != null) { ann('a', an.tA, 'p', 0, an.idx.aWave, 0, -9, th['c-la']); }
-  ann('v', an.tV, 'p', 0, an.idx.vWave, 0, -9, th['c-la']);
+  if (p.atrial && an.idx.aWave != null) { ann('a', an.tA, 'p', 0, an.idx.aWave, 0, -9, C.la); }
+  ann('v', an.tV, 'p', 0, an.idx.vWave, 0, -9, C.la);
   const iAVC = an.events.AVC;
-  dot(iAVC, 'p', 0, at(d.pao, iAVC), th['c-ao']);
-  haloText(ctx, L.notch, tx(iAVC) + 9, yOf(lay, 'p', 0, at(d.pao, iAVC)) - 20, th['c-ao'], th.halo, 10.5, 800, 'left');
+  dot(iAVC, 'p', 0, at(d.pao, iAVC), C.ao);
+  haloText(ctx, L.notch, tx(iAVC) + 9, yOf(lay, 'p', 0, at(d.pao, iAVC)) - 20, C.ao, th.halo, 10.5, 800, 'left');
   dot(an.events.MVC, 'v', 1, an.idx.edv, th['c-vol']); dot(an.events.AVC, 'v', 1, an.idx.esv, th['c-vol']);
   ann(`${L.edv} ${Math.round(an.idx.edv)}`, an.events.MVC, 'v', 1, an.idx.edv, -4, -9, th['c-vol'], 'right');
   ann(`${L.esv} ${Math.round(an.idx.esv)}`, an.events.AVC, 'v', 1, an.idx.esv, 6, 11, th['c-vol'], 'left');
@@ -151,21 +155,19 @@ export function drawWigStatic(ctx, lay, d, an, th, o) {
   ann('QRS', tq + 0.036, 'e', 3, at(d.ecg, tq + 0.036), 12, 2, th.ink, 'left');
   ann('T', tq + 0.27 * p.k, 'e', 3, at(d.ecg, tq + 0.27 * p.k), 0, -9);
   // fonocardiograma
-  const pcgY = (t) => at(d.pcg, t);
-  ann('S1', an.events.MVC, 'c', 4, 0, 0, -panels[4].h * 0.42 + 4, th['c-pcg']);
-  ann('S2', an.events.AVC + 0.004, 'c', 4, 0, 0, -panels[4].h * 0.42 + 4, th['c-pcg']);
-  if (p.s3) ann('S3', Math.min(an.events.MVO + 0.04, d.T - 0.04), 'c', 4, 0, 0, -panels[4].h * 0.42 + 4, th['c-pcg']);
+  for (const [t, name, align = 'center', dim = false] of (o.pcgMarks || [])) {
+    ann(name, t, 'c', 4, 0, align === 'right' ? -2 : align === 'left' ? 2 : 0, -panels[4].h * 0.42 + 4, dim ? th.muted : th['c-pcg'], align);
+  }
   if (o.murmur) {
-    const [ka, kb] = o.murmur === 'sys' ? [an.events.AVO, an.events.AVC] : o.murmur === 'holo' ? [an.events.MVC, an.events.AVC] : [an.events.AVC + 0.02, Math.min(d.T - 0.05, an.events.AVC + 0.3)];
-    const xa = tx(ka), xb = tx(kb), yy = panels[4].y1 - 8;
+    const xa = tx(o.murmur.t0), xb = tx(o.murmur.t1), yy = panels[4].y1 - 8;
     ctx.strokeStyle = th['c-pcg']; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xa, yy - 4); ctx.lineTo(xa, yy); ctx.lineTo(xb, yy); ctx.lineTo(xb, yy - 4); ctx.stroke();
-    haloText(ctx, L['murmur_' + o.murmur], (xa + xb) / 2, yy - 10, th['c-pcg'], th.halo, 10.5, 800, 'center');
+    haloText(ctx, L['murmur_' + o.murmur.kind], (xa + xb) / 2, yy - 10, th['c-pcg'], th.halo, 10.5, 800, 'center');
   }
 }
 
 /** Capa dinámica: cursor, fase activa y marcadores sobre cada curva. */
 export function drawWigCursor(ctx, lay, d, an, s, th, o) {
-  const { x0, x1, panels, tx } = lay, x = tx(s.t);
+  const { x0, x1, panels, tx } = lay, x = tx(s.t), C = sideColors(th, o && o.side);
   const ph = an.phaseAt(s.t);
   for (const sg of an.segments) {
     if (sg.phase === ph && s.t >= sg.t0 && s.t < sg.t1 + 1e-9) {
@@ -176,8 +178,8 @@ export function drawWigCursor(ctx, lay, d, an, s, th, o) {
   }
   ctx.strokeStyle = th.accent; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, panels[0].y0 - 4); ctx.lineTo(x, panels[4].y1 + 4); ctx.stroke();
   const mk = (k, i, v, col) => { ctx.beginPath(); ctx.arc(x, yOf(lay, k, i, v), 4, 0, 6.3); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = th.panel; ctx.lineWidth = 1.6; ctx.stroke(); };
-  mk('p', 0, s.pla, th['c-la']); mk('p', 0, s.pao, th['c-ao']); mk('p', 0, s.plv, th['c-lv']);
-  mk('v', 1, s.vlv, th['c-vol']); mk('q', 2, s.qm, th['c-qm']); mk('q', 2, s.qa, th['c-qa']); mk('e', 3, s.ecg, th['c-ecg']); mk('c', 4, s.pcg, th['c-pcg']);
+  mk('p', 0, s.pla, C.la); mk('p', 0, s.pao, C.ao); mk('p', 0, s.plv, C.lv);
+  mk('v', 1, s.vlv, th['c-vol']); mk('q', 2, s.qm, th['c-qm']); mk('q', 2, s.qa, C.qa); mk('e', 3, s.ecg, th['c-ecg']); mk('c', 4, s.pcg, th['c-pcg']);
   const label = `${s.t.toFixed(3)} s`;
   ctx.font = '700 10.5px system-ui, "Segoe UI", sans-serif'; const tw = ctx.measureText(label).width + 10;
   const px = clamp(x, x0 + tw / 2, x1 - tw / 2), py = panels[4].y1 + 29;
