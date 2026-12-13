@@ -19,6 +19,9 @@ license: AGPL-3.0-or-later
 doi: 10.5281/zenodo.24965678
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25155428
+    description: "DOI de la versión v0.3.0 en Zenodo"
+  - type: doi
     value: 10.5281/zenodo.24965679
     description: "DOI de la versión v0.2.1 en Zenodo"
   - type: doi

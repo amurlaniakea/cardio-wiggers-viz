@@ -23,6 +23,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ### Cambiado
 - La detección de eventos valvulares es robusta cuando la presión telediastólica iguala a la presión arterial diastólica.
 - Paridad ES/EN/FR verificada también para las nuevas secciones de la vista derecha.
+- Archivada en Zenodo (DOI de versión 10.5281/zenodo.25155428).
 
 ## [0.2.1] - 2026-12-08
 

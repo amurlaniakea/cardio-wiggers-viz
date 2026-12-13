@@ -116,7 +116,7 @@ Si lo usas en docencia o investigación, cita el repositorio (hay metadatos en [
 }
 ```
 
-**DOI.** Cita de todas las versiones: [10.5281/zenodo.24965678](https://doi.org/10.5281/zenodo.24965678) (siempre resuelve a la última). Versión v0.2.1: [10.5281/zenodo.24965679](https://doi.org/10.5281/zenodo.24965679). La v0.3.0 tendrá su propio DOI de versión; el DOI de concepto no cambia.
+**DOI.** Cita de todas las versiones: [10.5281/zenodo.24965678](https://doi.org/10.5281/zenodo.24965678) (siempre resuelve a la última). Versión v0.3.0: [10.5281/zenodo.25155428](https://doi.org/10.5281/zenodo.25155428). Versión v0.2.1: [10.5281/zenodo.24965679](https://doi.org/10.5281/zenodo.24965679). Cada versión tiene su propio DOI; el DOI de concepto no cambia.
 
 ## Referencias
 
