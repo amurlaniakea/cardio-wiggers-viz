@@ -9,13 +9,15 @@
 ![Dependencias: 0](https://img.shields.io/badge/dependencias-0-brightgreen.svg)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24965678.svg)](https://doi.org/10.5281/zenodo.24965678)
 
-**Simulador educativo del ciclo cardíaco del corazón izquierdo.** Un modelo hemodinámico real —no una animación
-dibujada a mano— genera el **diagrama de Wiggers**, el **bucle presión-volumen** y ocho **casos clínicos**, con un
+**Simulador educativo del ciclo cardíaco del corazón izquierdo y derecho.** Un modelo hemodinámico real —no una animación
+dibujada a mano— genera el **diagrama de Wiggers**, el **bucle presión-volumen** y doce **casos clínicos**, con un
 corazón en corte longitudinal cuyas cámaras y válvulas responden a las presiones y flujos calculados.
 
 ### ▶ Demo en vivo: <https://amurlaniakea.github.io/cardio-wiggers-viz/>
 
 ![Diagrama de Wiggers, corazón y bucle presión-volumen en el caso normal](docs/img/wiggers-normal-es.png)
+
+![Vista del corazón derecho en hipertensión pulmonar precapilar: VD hipertrófico, presiones pulmonares elevadas y bucle P-V cuadrado](docs/img/corazon-derecho-hipertension-pulmonar.png)
 
 ## Para qué sirve
 
@@ -34,7 +36,8 @@ contractilidad o al pasar a una valvulopatía.
   tendinosas se tensan y las partículas de flujo se mueven proporcionalmente al caudal. Chorros de regurgitación y
   apertura restringida en la estenosis.
 - **Bucle presión-volumen** con ESPVR, EDPVR, volumen sistólico, fracción de eyección y trabajo sistólico.
-- **Ocho casos clínicos** con «qué observar» y una pregunta de autoevaluación cada uno.
+- **Corazón derecho acoplado en serie al izquierdo**: misma física (elastancia variable, válvulas por presión, Windkessel pulmonar), vista izquierda/derecha, pulso venoso de la AD, desdoblamiento de S1 y S2 y bucle P-V del VD. Si el VD no puede mover el retorno, baja la precarga efectiva del VI (interdependencia ventricular).
+- **Doce casos clínicos** (cuatro del lado derecho) con «qué observar» y una pregunta de autoevaluación cada uno.
 - **Controles hemodinámicos**: frecuencia, precarga, poscarga y contractilidad; el modelo se recalcula al instante.
 - **Interfaz en español, inglés y francés**, tema claro/oscuro, accesible por teclado, responsive, **sin dependencias**
   (HTML, CSS y ES Modules; cualquier servidor estático sirve).
@@ -49,6 +52,10 @@ contractilidad o al pasar a una valvulopatía.
 | Insuficiencia mitral | Onda *v* gigante, FE engañosa, soplo holosistólico |
 | Insuficiencia aórtica | Presión de pulso amplia, reflujo diastólico, soplo diastólico |
 | Fibrilación auricular | Pérdida de la onda P y de la onda *a* (patada auricular) |
+| Hipertensión pulmonar | PAP media elevada, VD hipertrófico, bucle P-V cuadrado |
+| Fallo del VD (infarto) | AD con onda *a* grande, presiones pulmonares igualadas, el VI se llena menos |
+| Embolia pulmonar masiva | Poscarga aguda del VD, VD dilatado y shock obstructivo por interdependencia |
+| Insuficiencia tricúspide | Onda *v* prominente en la AD, VD dilatado, soplo holosistólico |
 
 ## Idea para el aula: predecir y comprobar
 
@@ -90,6 +97,7 @@ js/i18n.js            Textos en ES/EN/FR (incluye casos clínicos y fases)
 js/app.js             Controlador
 tests/                Fisiología del modelo, i18n y estándar del repositorio
 docs/MODELO.md        Documentación del modelo
+CHANGELOG.md          Registro de cambios
 ```
 
 ## Cómo citar
@@ -101,14 +109,14 @@ Si lo usas en docencia o investigación, cita el repositorio (hay metadatos en [
   author  = {Sordo Martínez, Pedro},
   title   = {Cardio-Wiggers-Viz: simulador educativo del ciclo cardíaco y del diagrama de Wiggers},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.3.0},
   url     = {https://github.com/amurlaniakea/cardio-wiggers-viz},
   doi     = {10.5281/zenodo.24965678},
   license = {AGPL-3.0-or-later}
 }
 ```
 
-**DOI.** Cita de todas las versiones: [10.5281/zenodo.24965678](https://doi.org/10.5281/zenodo.24965678) (siempre resuelve a la última). Versión v0.2.1: [10.5281/zenodo.24965679](https://doi.org/10.5281/zenodo.24965679).
+**DOI.** Cita de todas las versiones: [10.5281/zenodo.24965678](https://doi.org/10.5281/zenodo.24965678) (siempre resuelve a la última). Versión v0.2.1: [10.5281/zenodo.24965679](https://doi.org/10.5281/zenodo.24965679). La v0.3.0 tendrá su propio DOI de versión; el DOI de concepto no cambia.
 
 ## Referencias
 
@@ -121,7 +129,7 @@ Westerhof N, Elzinga G, Sipkema P. *J Appl Physiol* 1971;31:776-781 · Westerhof
 
 Cardio-Wiggers-Viz is a dependency-free, trilingual (ES/EN/FR) teaching simulator of the left-heart cardiac cycle. A
 lumped-parameter hemodynamic model (time-varying elastance, pressure-driven valves, 3-element Windkessel) drives a
-seven-phase Wiggers diagram, a pressure-volume loop, an anatomical heart cross-section and eight clinical cases
+seven-phase Wiggers diagram, a pressure-volume loop, an anatomical heart cross-section and twelve clinical cases (four of them right-heart cases)
 (aortic stenosis, mitral and aortic regurgitation, heart failure, hypertension, exercise, atrial fibrillation).
 Educational use only. Live demo above; see `docs/MODELO.md` for the model.
 
