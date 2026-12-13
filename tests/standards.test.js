@@ -28,7 +28,7 @@ describe('Estándar del repositorio', () => {
     assert.ok(t.length > 30000, `LICENSE incompleta (${t.length} bytes)`);
   });
   it('existen los ficheros de proyecto esperados', () => {
-    for (const f of ['README.md', 'CITATION.cff', '.gitignore', '.nojekyll', 'package.json', 'docs/MODELO.md', '.github/workflows/ci.yml', '.github/workflows/pages.yml']) {
+    for (const f of ['README.md', 'CHANGELOG.md', 'CITATION.cff', '.gitignore', '.nojekyll', 'package.json', 'docs/MODELO.md', '.github/workflows/ci.yml', '.github/workflows/pages.yml']) {
       assert.ok(existsSync(join(root, f)), `falta ${f}`);
     }
   });

@@ -1,7 +1,7 @@
 {
   "name": "cardio-wiggers-viz",
-  "version": "0.2.1",
-  "description": "Simulador educativo del ciclo cardíaco del corazón izquierdo con diagrama de Wiggers, bucle presión-volumen y casos clínicos (ES/EN/FR, sin dependencias).",
+  "version": "0.3.0",
+  "description": "Simulador educativo del ciclo cardíaco (corazón izquierdo y derecho) con diagrama de Wiggers, bucle presión-volumen y casos clínicos (ES/EN/FR, sin dependencias).",
   "type": "module",
   "private": true,
   "license": "AGPL-3.0-or-later",

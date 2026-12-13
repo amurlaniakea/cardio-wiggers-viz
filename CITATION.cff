@@ -6,15 +6,15 @@ type: software
 title: "Cardio-Wiggers-Viz: simulador educativo del ciclo cardíaco y del diagrama de Wiggers"
 abstract: >-
   Simulador interactivo, sin dependencias y en español, inglés y francés, del ciclo cardíaco del corazón
-  izquierdo. Un modelo hemodinámico de parámetros concentrados (elastancia variable, válvulas gobernadas
-  por presión y Windkessel de tres elementos) genera el diagrama de Wiggers, el bucle presión-volumen y
-  ocho casos clínicos para la enseñanza de fisiología y medicina.
+  izquierdo y derecho. Un modelo hemodinámico de parámetros concentrados (elastancia variable, válvulas gobernadas
+  por presión y Windkessel de tres elementos, con el ventrículo derecho acoplado en serie al izquierdo) genera
+  el diagrama de Wiggers, el bucle presión-volumen y doce casos clínicos para la enseñanza de fisiología y medicina.
 authors:
   - family-names: "Sordo Martínez"
     given-names: "Pedro"
     email: amurlaniakea@gmail.com
-version: 0.2.1
-date-released: "2026-12-08"
+version: 0.3.0
+date-released: "2026-12-13"
 license: AGPL-3.0-or-later
 doi: 10.5281/zenodo.24965678
 identifiers:
